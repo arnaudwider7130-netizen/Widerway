@@ -340,12 +340,46 @@ function country(value) {
   show(value,html,"Formations → "+value);
 }
 function university(value) {
-  selectedUniversity=value;
-  const fields=database[selectedCountry][value];
-  let html='<div class="grid">';
-  Object.keys(fields).forEach(name=>html+=makeCard(name,"Explorer les niveaux et les matières.","field",name));
-  html+='</div>';
-  show(value,html,selectedCountry+" → "+value);
+  selectedUniversity = value;
+
+  const fields = database[selectedCountry] && database[selectedCountry][value];
+  const universityInfo = universitiesBurkina.find(item => item.name === value);
+
+  let html = "";
+
+  // Afficher la bannière de l'université
+  if (universityInfo) {
+    html += `
+      <div style="margin-bottom:20px;border-radius:16px;overflow:hidden;">
+        <img
+          src="${universityInfo.banner}"
+          alt="Bannière de ${universityInfo.name}"
+          style="width:100%;height:220px;object-fit:cover;display:block;"
+        >
+      </div>
+      <p><strong>${universityInfo.sigle}</strong> · ${universityInfo.type}</p>
+    `;
+  }
+
+  // Si les filières de cette université ne sont pas encore ajoutées
+  if (!fields) {
+    html += "<p>Les filières de cette université seront ajoutées progressivement.</p>";
+    show(value, html, selectedCountry + " → " + value);
+    return;
+  }
+
+  html += '<div class="grid">';
+  Object.keys(fields).forEach(name => {
+    html += makeCard(
+      name,
+      "Explorer les niveaux et les matières.",
+      "field",
+      name
+    );
+  });
+  html += '</div>';
+
+  show(value, html, selectedCountry + " → " + value);
 }
 function field(value) {
   selectedField = value;
