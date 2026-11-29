@@ -420,6 +420,14 @@ function field(value) {
   }
 
   const data = database[selectedCountry][selectedUniversity][value];
+  if (!data || Object.keys(data).length === 0) {
+  show(
+    value,
+    "<p>Le programme détaillé de cette filière sera ajouté progressivement.</p>",
+    selectedUniversity + " → " + value
+  );
+  return;
+}
   let html = '<div class="grid">';
 
   Object.keys(data).forEach(levelName => {
