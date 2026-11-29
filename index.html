@@ -373,8 +373,13 @@ function university(value) {
           style="width:100%;height:auto;object-fit:contain;display:block;"
         >
       </div>
-      <p><strong>${universityInfo.sigle}</strong> · ${universityInfo.type}</p>
-    `;
+     <div class="panel">
+  <h3>${universityInfo.name}</h3>
+  <p><strong>${universityInfo.sigle}</strong> · ${universityInfo.type}</p>
+  <p><strong>Localisation :</strong> ${universityInfo.location || "Burkina Faso"}</p>
+  <p>${universityInfo.description || "Présentation à compléter."}</p>
+</div> 
+    
   }
 
   // Si les filières de cette université ne sont pas encore ajoutées
