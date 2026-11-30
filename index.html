@@ -172,6 +172,58 @@ footer {
   background: #080f1d;
   border-top: 1px solid rgba(0, 195, 255, 0.2);
 } 
+ .wider-hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 55px 20px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(0,140,255,.18), transparent 55%),
+    linear-gradient(135deg, #050b18, #10213b, #06101d);
+  border-radius: 0 0 25px 25px;
+}
+
+.wider-hero-content {
+  max-width: 850px;
+  margin: auto;
+}
+
+.wider-hero-logo {
+  width: 180px;
+  height: 130px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.wider-hero-label {
+  color: #00c8ff;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.wider-hero h1 {
+  font-size: clamp(30px, 5vw, 52px);
+  margin: 15px 0;
+}
+
+.wider-hero h2 {
+  color: #00c8ff;
+  font-size: clamp(18px, 3vw, 26px);
+}
+
+.wider-hero-description {
+  max-width: 650px;
+  margin: 20px auto;
+  line-height: 1.8;
+}
+
+.section-title {
+  text-align: center;
+  margin: 45px 0 25px;
+} 
   </style>
 </head>
 <body>
@@ -462,22 +514,45 @@ function makeCard(title, description, action, value) {
 /* =========================================================
    3. ACCUEIL ET PARCOURS DES FORMATIONS
    ========================================================= */
+
 function home() {
   app.innerHTML = pageTools() + `
-    <section class="hero">
-      <h1>Bienvenue sur WiderWay</h1>
-      <p><strong>Le savoir ouvre toutes les voies.</strong></p>
-      <p>Une plateforme gratuite dédiée à l'éducation, à la formation et à la recherche scientifique en Afrique et dans le monde.</p>
-      <button class="btn" data-action="formations">Explorer les formations</button>
+    <section class="wider-hero">
+      <div class="wider-hero-content">
+        <img src="images/logo-widerway.png"
+             alt="Logo WiderWay"
+             class="wider-hero-logo">
+
+        <p class="wider-hero-label">EDUCATION • SCIENCE • INNOVATION</p>
+
+        <h1>Bienvenue dans l'univers WiderWay</h1>
+
+        <h2>Connecting Minds. Building Futures.</h2>
+
+        <p class="wider-hero-description">
+          Le savoir ouvre toutes les voies.
+          Une plateforme dédiée à l'éducation,
+          à la formation et à la recherche scientifique
+          en Afrique et dans le monde.
+        </p>
+
+        <button class="btn" data-action="formations">
+          Découvrir WiderWay →
+        </button>
+      </div>
     </section>
-    <h2 class="section-title">Nos espaces</h2>
+
+    <h2 class="section-title">Explorez nos espaces</h2>
+
     <div class="grid">
       ${makeCard("Formations","Découvrir les filières et les matières.","formations","")}
-      ${makeCard("Bibliothèque","Retrouver les ressources pédagogiques.","library","")}
-      ${makeCard("Recherche scientifique","Découvrir l'espace de recherche.","research","")}${makeCard("WiderAI","Votre assistant intelligent pour apprendre et faire de la recherche.","widerai","")}
+      ${makeCard("MISHÉA Bibliothèque","Retrouver les ressources pédagogiques.","library","")}
+      ${makeCard("Recherche scientifique","Découvrir l'espace de recherche.","research","")}
+      ${makeCard("WiderAI","Votre assistant intelligent pour apprendre et faire de la recherche.","widerai","")}
       ${makeCard("Communauté","Un espace pour les étudiants et chercheurs.","community","")}
     </div>`;
 }
+
 function formations() {
   show("Explorer les formations", `<div class="grid">
     ${makeCard("Burkina Faso","Explorer les formations disponibles au Burkina Faso.","country","Burkina Faso")}
