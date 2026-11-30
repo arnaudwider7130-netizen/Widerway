@@ -224,6 +224,24 @@ footer {
   text-align: center;
   margin: 45px 0 25px;
 } 
+  .card-icon {
+  font-size: 38px;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 0 10px rgba(0, 195, 255, 0.25));
+}
+
+.card h3 {
+  margin-top: 8px;
+}
+
+.card button {
+  margin-top: 12px;
+  background: linear-gradient(90deg, #0878bd, #08a88a);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  cursor: pointer;
+}
   </style>
 </head>
 <body>
@@ -504,13 +522,22 @@ function show(title, html, breadcrumb="WiderWay") {
      <h2 class="section-title">${escapeHTML(title)}</h2>${html}`;
   window.scrollTo({top:0,behavior:"smooth"});
 }
-function makeCard(title, description, action, value) {
+ function makeCard(title, description, action, value) {
+  const icons = {
+    formations: "🎓",
+    library: "📚",
+    research: "🔬",
+    widerai: "🤖",
+    community: "🌍"
+  };
+
   return `<div class="card" data-action="${action}" data-value="${escapeHTML(value)}">
-    <h3>${escapeHTML(title)}</h3><p>${escapeHTML(description)}</p>
-    <button type="button">Consulter</button>
+    <div class="card-icon">${icons[action] || "✦"}</div>
+    <h3>${escapeHTML(title)}</h3>
+    <p>${escapeHTML(description)}</p>
+    <button type="button">Consulter →</button>
   </div>`;
 }
-
 /* =========================================================
    3. ACCUEIL ET PARCOURS DES FORMATIONS
    ========================================================= */
