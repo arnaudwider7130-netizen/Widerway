@@ -1,11 +1,12 @@
 
 const CACHE_NAME = "widerway-v1";
-
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./logo-widerway.png"
+  "./image/logo-widerway.png",
+  "./image/icon-192.png",
+  "./image/icon-512.png"
 ];
 
 // Installation
