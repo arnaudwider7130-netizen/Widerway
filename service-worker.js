@@ -1,12 +1,23 @@
+const CACHE_NAME = "widerway-v2";
 
-const CACHE_NAME = "widerway-v1";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
+
   "./image/logo-widerway.png",
   "./image/icon-192.png",
-  "./image/icon-512.png"
+  "./image/icon-512.png",
+
+  "./image/mpci-banner(1).png",
+  "./image/ujkz- banner.png",
+  "./image/unb-banner.png",
+  "./image/unz-banner.jpg",
+  "./image/uvbf-banner.jpg",
+  "./image/ulbo-banner.jpg",
+  "./image/udoc-banner.jpg",
+  "./image/uyat-banner.jpg",
+  "./image/uts-banner.jpg"
 ];
 
 // Installation
