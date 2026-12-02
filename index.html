@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+ <div class="ww-motion-band">
+  <div class="ww-globe">🌐</div>
+  <div class="ww-band-text">
+    <strong>WIDERWAY</strong>
+    <span>CONNECTING MINDS. BUILDING FUTURES.</span>
+    <small>Le savoir ouvre toutes les voies.</small>
+  </div>
+  <div class="ww-orbit">✦</div>
+</div>
  <link rel="manifest" href="/Widerway/manifest.json">
 <meta name="theme-color" content="#071b35"> 
 <meta charset="UTF-8">
@@ -336,6 +345,78 @@ header {
   top: 0;
   z-index: 1000;
   width: 100%;
+}
+ /* BANDE ANIMEE WIDERWAY */
+.ww-motion-band {
+  width: 100%;
+  min-height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 12px;
+  overflow: hidden;
+  background: linear-gradient(110deg, #030914, #102b4a, #063c38, #030914);
+  background-size: 300% 300%;
+  animation: ww-background 10s ease infinite;
+  border-bottom: 1px solid #00c878;
+}
+
+.ww-globe {
+  font-size: 48px;
+  animation: ww-rotate 12s linear infinite;
+  filter: drop-shadow(0 0 12px #00c8ff);
+}
+
+.ww-band-text {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.ww-band-text strong {
+  color: #00d879;
+  font-size: 19px;
+  letter-spacing: 4px;
+}
+
+.ww-band-text span {
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.ww-band-text small {
+  color: #9dc9ed;
+}
+
+.ww-orbit {
+  color: #00d879;
+  font-size: 30px;
+  animation: ww-pulse 2s ease-in-out infinite;
+}
+
+@keyframes ww-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ww-background {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes ww-pulse {
+  50% { opacity: .35; transform: scale(1.3); }
+}
+
+@media(max-width:600px) {
+  .ww-motion-band { min-height: 82px; gap: 10px; }
+  .ww-globe { font-size: 36px; }
+  .ww-band-text strong { font-size: 16px; }
+  .ww-band-text span { font-size: 9px; letter-spacing: 1px; }
+  .ww-band-text small { font-size: 10px; }
+  .ww-orbit { font-size: 22px; }
 }
   </style>
 </head>
