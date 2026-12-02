@@ -362,6 +362,29 @@ header {
   background-size: 300% 300%;
   animation: ww-background 10s ease infinite;
   border-bottom: 1px solid #00c878;
+   position: relative;
+  isolation: isolate;
+}
+ .ww-motion-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 10% 25%, white 90%, transparent),
+    radial-gradient(2px 2px at 25% 75%, #8be9ff 90%, transparent),
+    radial-gradient(3px 3px at 45% 35%, white 90%, transparent),
+    radial-gradient(2px 2px at 65% 80%, #b8f7ff 90%, transparent),
+    radial-gradient(2px 2px at 85% 20%, white 90%, transparent),
+    radial-gradient(3px 3px at 95% 65%, #8be9ff 90%, transparent);
+  background-size: 220px 100px;
+  animation: ww-stars 5s linear infinite;
+}
+
+@keyframes ww-stars {
+  from { background-position: 0 0; opacity: 0.5; }
+  to { background-position: 220px 0; opacity: 1; }
 }
 
 .ww-globe {
