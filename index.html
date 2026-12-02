@@ -364,12 +364,14 @@ header {
   border-bottom: 1px solid #00c878;
    position: relative;
   isolation: isolate;
+ z-index: 0;
 }
  .ww-motion-band::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
+  mix-blend-mode: screen;
   pointer-events: none;
   background-image:
     radial-gradient(2px 2px at 10% 25%, white 90%, transparent),
