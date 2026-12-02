@@ -259,6 +259,58 @@ footer {
 .answer strong {
   color: #172b25 !important;
 }
+ #splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #050b16;
+  color: #ffffff;
+  text-align: center;
+  padding: 24px;
+}
+
+#splash-screen img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 18px;
+}
+
+#splash-screen h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: #ffffff;
+}
+
+#splash-screen .splash-tagline {
+  margin: 10px 0 0;
+  color: #75baff;
+  font-weight: 600;
+}
+
+#splash-screen .splash-message {
+  margin: 12px 0 28px;
+  color: #cbd5e1;
+}
+
+#splash-screen .splash-loader {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #24415b;
+  border-top-color: #0b8060;
+  border-radius: 50%;
+  animation: widerway-spin 0.9s linear infinite;
+}
+
+@keyframes widerway-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
   </style>
 </head>
 <body>
@@ -3118,6 +3170,29 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+ <script>
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const splash = document.getElementById("splash-screen");
+
+    if (splash) {
+      splash.style.opacity = "0";
+      splash.style.transition = "opacity 0.5s ease";
+
+      setTimeout(() => {
+        splash.remove();
+      }, 500);
+    }
+  }, 1500);
+});
+</script>
 </body>
+ <div id="splash-screen">
+  <img src="./image/logo-widerway.png" alt="Logo WiderWay">
+  <h1>WiderWay</h1>
+  <p class="splash-tagline">Connecting Minds. Building Futures.</p>
+  <p class="splash-message">Le savoir ouvre toutes les voies.</p>
+  <div class="splash-loader"></div>
+</div>
 </html>
 
