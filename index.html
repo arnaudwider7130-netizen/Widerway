@@ -382,6 +382,30 @@ header {
     radial-gradient(3px 3px at 95% 65%, #8be9ff 90%, transparent);
   background-size: 220px 100px;
   animation: ww-stars 5s linear infinite;
+  .ww-motion-band::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 160, 255, 0.22), transparent 40%),
+    radial-gradient(ellipse at 75% 50%, rgba(0, 255, 170, 0.18), transparent 45%),
+    radial-gradient(ellipse at 50% 20%, rgba(120, 80, 255, 0.15), transparent 40%);
+  background-size: 200% 200%;
+  animation: ww-nebula 12s ease-in-out infinite alternate;
+}
+
+@keyframes ww-nebula {
+  from {
+    background-position: 0% 50%;
+    transform: translateX(-3%);
+  }
+  to {
+    background-position: 100% 50%;
+    transform: translateX(3%);
+  }
+}
 }
 
 @keyframes ww-stars {
@@ -393,6 +417,8 @@ header {
   font-size: 48px;
   animation: ww-rotate 12s linear infinite;
   filter: drop-shadow(0 0 12px #00c8ff);
+ position: relative;
+z-index: 2;
 }
 
 .ww-band-text {
@@ -400,6 +426,8 @@ header {
   flex-direction: column;
   text-align: center;
   line-height: 1.5;
+ position: relative;
+z-index: 2;
 }
 
 .ww-band-text strong {
@@ -431,6 +459,8 @@ header {
   border: 2px solid #ffffff;
   box-shadow: 0 0 12px rgba(0, 180, 255, 0.7);
  margin-left:8px;
+ position: relative;
+z-index: 2;
 }
 
 .ww-orbit img {
