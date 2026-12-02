@@ -382,7 +382,9 @@ header {
     radial-gradient(3px 3px at 95% 65%, #8be9ff 90%, transparent);
   background-size: 220px 100px;
   animation: ww-stars 5s linear infinite;
-  .ww-motion-band::after {
+}
+
+.ww-motion-band::after {
   content: "";
   position: absolute;
   inset: -50%;
@@ -405,7 +407,6 @@ header {
     background-position: 100% 50%;
     transform: translateX(3%);
   }
-}
 }
 
 @keyframes ww-stars {
