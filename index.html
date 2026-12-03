@@ -1299,38 +1299,65 @@ function showSVTInterface() {
   show("Sciences de la Vie et de la Terre", html,
        "WiderWay → Éducation → SVT");
   }
+
 function level(value) {
-  selectedLevel=value; selectedPath="";
+  selectedLevel=value;
+  selectedPath="";
   const data=database[selectedCountry][selectedUniversity][selectedField][value];
   let html='<div class="grid">';
+
   Object.keys(data).forEach(item=>{
-    html+= value==="L3"
+    const hasPaths = value==="L3" &&
+      selectedField!=="Technologie Solaire Appliquée (TSA)";
+
+    html+=hasPaths
       ? makeCard(item,"Consulter les semestres de ce parcours.","path",item)
       : makeCard(item,"Voir les matières de ce semestre.","semester",item);
   });
+
   html+='</div>';
   show(value,html,selectedField+" → "+value);
 }
+
 function path(value) {
   selectedPath=value;
   const data=database[selectedCountry][selectedUniversity][selectedField][selectedLevel][value];
   let html='<div class="grid">';
-  Object.keys(data).forEach(sem=>html+=makeCard(sem,"Voir les matières du semestre.","semester",sem));
+
+  Object.keys(data).forEach(sem=>{
+    html+=makeCard(sem,"Voir les matières du semestre.","semester",sem);
+  });
+
   html+='</div>';
   show(value,html,selectedField+" → L3 → "+value);
 }
+
 function semester(value) {
   selectedSemester=value;
   const levelData=database[selectedCountry][selectedUniversity][selectedField][selectedLevel];
-  const data=selectedLevel==="L3" ? levelData[selectedPath][value] : levelData[value];
+
+  const data=(selectedLevel==="L3" &&
+    selectedField!=="Technologie Solaire Appliquée (TSA)")
+    ? levelData[selectedPath][value]
+    : levelData[value];
+
   let html='<div class="grid">';
-  data.forEach(name=>html+=makeCard(name,"Accéder aux ressources de cette matière.","subject",name));
-  if(selectedField==="Sciences de la Vie et de la Terre" && selectedLevel==="L1" && value==="S1"){
-    html+=makeCard("Histoire approfondie de la biologie","Ressource complémentaire WiderWay — non officielle dans la maquette UJKZ.","supplementary","Histoire approfondie de la biologie");
+
+  data.forEach(name=>{
+    html+=makeCard(name,"Accéder aux ressources de cette matière.","subject",name);
+  });
+
+  if(selectedField==="Sciences de la Vie et de la Terre" &&
+     selectedLevel==="L1" && value==="S1"){
+    html+=makeCard("Histoire approfondie de la biologie",
+      "Ressource complémentaire WiderWay — non officielle dans la maquette UJKZ.",
+      "supplementary","Histoire approfondie de la biologie");
   }
+
   html+='</div>';
   show(value,html,selectedField+" → "+selectedLevel+" → "+value);
 }
+
 
 /* =========================================================
    4. CHAPITRE 1 : CONTENU DÉJÀ PRÉSENT DANS TON SITE
