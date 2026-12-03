@@ -634,6 +634,19 @@ const database = {
     }
   }
 };
+ 
+// Organisation des domaines de formation de l'UJKZ
+const universityDomains = {
+  "Université Joseph Ki-Zerbo": {
+    "Sciences naturelles": [
+      "Sciences de la Vie et de la Terre"
+    ],
+    "Sciences exactes et appliquées": [
+      "MPCI"
+    ]
+  }
+};
+
    
 
 /* Ressource complémentaire WiderWay : ce n'est PAS un module officiel UJKZ. */
@@ -882,29 +895,41 @@ function university(value) {
   // Afficher la bannière de l'université
   if (universityInfo) {
     html += `
-      <div style="margin-bottom:20px;border-radius:16px;overflow:hidden;">
-        <img
-          src="${universityInfo.banner}"
-          alt="Bannière de ${universityInfo.name}"
-          style="width:100%;height:auto;object-fit:contain;display:block;"
-          >
+      <div class="university-banner">
+        <img src="${universityInfo.banner}" alt="${value}">
       </div>
-     <div class="panel">
-  <h3>${universityInfo.name}</h3>
-  <p><strong>${universityInfo.sigle}</strong> · ${universityInfo.type}</p>
-  <p><strong>Localisation :</strong> ${universityInfo.location || "Burkina Faso"}</p>
-  <p>${universityInfo.description || "Présentation à compléter."}</p>
-</div>
     `;
   }
-  // Si les filières de cette université ne sont pas encore ajoutées
+
   if (!fields) {
     html += "<p>Les filières de cette université seront ajoutées progressivement.</p>";
     show(value, html, selectedCountry + " → " + value);
     return;
   }
 
+  // Afficher les domaines de formation
+  const domains = universityDomains[value];
+
+  if (domains) {
+    html += '<div class="grid">';
+
+    Object.keys(domains).forEach(name => {
+      html += makeCard(
+        name,
+        "Explorer les filières de ce domaine.",
+        "domain",
+        name
+      );
+    });
+
+    html += '</div>';
+    show(value, html, selectedCountry + " → " + value);
+    return;
+  }
+
+  // Affichage classique des filières pour les autres universités
   html += '<div class="grid">';
+
   Object.keys(fields).forEach(name => {
     html += makeCard(
       name,
@@ -913,9 +938,38 @@ function university(value) {
       name
     );
   });
+
   html += '</div>';
 
   show(value, html, selectedCountry + " → " + value);
+}
+ function domain(value) {
+  const domains = universityDomains[selectedUniversity];
+  const fields = domains && domains[value];
+
+  if (!fields || fields.length === 0) {
+    show(
+      value,
+      "<p>Les filières de ce domaine seront ajoutées progressivement.</p>",
+      selectedUniversity + " → " + value
+    );
+    return;
+  }
+
+  let html = '<div class="grid">';
+
+  fields.forEach(name => {
+    html += makeCard(
+      name,
+      "Explorer les niveaux et les matières.",
+      "field",
+      name
+    );
+  });
+
+  html += '</div>';
+
+  show(value, html, selectedUniversity + " → " + value);
 }
 function field(value) {
   selectedField = value;
@@ -2204,7 +2258,7 @@ function coming(value) {
    7. ROUTEUR CENTRAL
    ========================================================= */
 const actions = {
-  home:goHome, back:restorePage, formations, country, university, field, level,
+  home:goHome, back:restorePage, formations, country, university,domain, field, level,
   path, semester, subject, chapter, lesson, lesson2, quiz, quiz2, gradeQuiz,
   resource, supplementary, supplementaryChapter, learningMethods, library,widerai:widerAI,
   search, research, community, about, contact, coming
