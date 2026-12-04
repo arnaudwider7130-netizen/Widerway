@@ -2249,6 +2249,13 @@ async function misheaCategory(country, category) {
 }
  window.misheaCategory = misheaCategory;
 window.misheaSearchDocuments = misheaSearchDocuments;
+ document.addEventListener("click", function(event) {
+  const button = event.target.closest("[data-mishea-search]");
+
+  if (!button) return;
+
+  misheaSearchDocuments();
+});
  function search() {
   const input = document.getElementById("searchInput");
   const results = document.getElementById("searchResults");
