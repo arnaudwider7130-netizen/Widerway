@@ -2154,39 +2154,6 @@ async function misheaSearchDocuments() {
   }
 }
 
-function misheaCategory(country, category) {
-  const results = document.getElementById("misheaResults");
-  if (!results) return;
-
-  const matches = misheaDocuments.filter(doc => {
-    const countryMatch =
-      country === "Toutes régions" ||
-      doc.country === country ||
-      (country === "Afrique" &&
-       ["Burkina Faso", "Sénégal"].includes(doc.country));
-
-    const categoryMatch =
-      category === "Tous les travaux" ||
-      doc.type === category ||
-      doc.discipline === category;
-
-    return countryMatch && categoryMatch;
-  });
-
-  if (!matches.length) {
-    results.innerHTML = "<p>Aucun document disponible dans cette catégorie pour le moment.</p>";
-    return;
-  }
-
-  results.innerHTML = matches.map(doc => `
-    <div class="resource">
-      <h3>${escapeHTML(doc.title)}</h3>
-      <p>${escapeHTML(doc.author)} · ${escapeHTML(doc.country)}</p>
-      <p>${escapeHTML(doc.type)} · ${escapeHTML(doc.discipline)}</p>
-    </div>
-  `).join("");
-}
-
 async function misheaCategory(country, category) {
   const results = document.getElementById("misheaResults");
   if (!results) return;
