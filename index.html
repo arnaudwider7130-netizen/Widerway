@@ -2248,6 +2248,8 @@ async function misheaCategory(country, category) {
       "<p>Impossible de charger cette collection. Réessaie.</p>";
   }
 }
+ window.misheaCategory = misheaCategory;
+window.misheaSearchDocuments = misheaSearchDocuments;
  function search() {
   const input = document.getElementById("searchInput");
   const results = document.getElementById("searchResults");
