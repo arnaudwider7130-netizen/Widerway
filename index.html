@@ -2254,7 +2254,11 @@ window.misheaSearchDocuments = misheaSearchDocuments;
 
   if (!button) return;
 
-  misheaSearchDocuments();
+  const results = document.getElementById("misheaResults");
+
+  if (results) {
+    results.innerHTML = "<p>Clic détecté ! Le bouton fonctionne.</p>";
+  }
 });
  function search() {
   const input = document.getElementById("searchInput");
