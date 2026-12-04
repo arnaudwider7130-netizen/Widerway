@@ -2187,14 +2187,102 @@ function misheaCategory(country, category) {
   `).join("");
 }
 
-function search() {
-  const input=document.getElementById("searchInput"),results=document.getElementById("searchResults");
-  if(!input||!results)return;
-  const query=input.value.toLowerCase().trim();
-  if(!query){results.innerHTML="<p>Entre le nom d'une matière.</p>";return;}
-  const matches=allSubjects().filter(s=>s.toLowerCase().includes(query));
-  results.innerHTML=matches.length?matches.map(s=>`<div class="resource"><strong>${escapeHTML(s)}</strong></div>`).join(""):"<p>Aucune matière trouvée.</p>";
+async function misheaCategory(country, category) {
+  const results = document.getElementById("misheaResults");
+  if (!results) return;
+
+  const client = window.widerSupabase;
+
+  if (!client) {
+    results.innerHTML = "<p>Connexion à la bibliothèque indisponible.</p>";
+    return;
+  }
+
+  results.innerHTML = "<p>Chargement des documents...</p>";
+
+  const africanCountries = [
+    "Burkina Faso", "Bénin", "Côte d'Ivoire", "Côte d’Ivoire",
+    "Ghana", "Mali", "Niger", "Sénégal", "Togo", "Nigeria",
+    "Cameroun", "Guinée", "Gabon", "Tchad", "Maroc", "Algérie",
+    "Tunisie", "Égypte", "Afrique du Sud", "Kenya", "RDC",
+    "République démocratique du Congo", "Madagascar", "Rwanda",
+    "Congo", "Mauritanie", "Centrafrique", "Soudan", "Éthiopie",
+    "Tanzanie", "Ouganda", "Zambie", "Zimbabwe", "Angola",
+    "Botswana", "Namibie", "Mozambique", "Libéria", "Sierra Leone",
+    "Gambie", "Guinée-Bissau", "Cap-Vert", "Comores", "Djibouti",
+    "Érythrée", "Somalie", "Libye", "Maurice", "Seychelles",
+    "Lesotho", "Eswatini", "Burundi", "Malawi",
+    "Sao Tomé-et-Principe", "Guinée équatoriale", "Soudan du Sud"
+  ];
+
+  try {
+    const { data, error } = await client
+      .from("mishea_documents")
+      .select("id,title,authors,country,discipline,document_type,publication_year,abstract,source_url")
+      .eq("is_published", true)
+      .limit(200);
+
+    if (error) throw error;
+
+    let matches = data || [];
+
+    if (country === "Burkina Faso") {
+      matches = matches.filter(doc =>
+        doc.country === "Burkina Faso"
+      );
+    } else if (country === "Afrique") {
+      matches = matches.filter(doc =>
+        africanCountries.includes(doc.country)
+      );
+    } else if (country === "International") {
+      matches = matches.filter(doc =>
+        doc.country === "International"
+      );
+    }
+
+    if (category !== "Tous les travaux") {
+      matches = matches.filter(doc =>
+        doc.document_type === category ||
+        doc.discipline === category
+      );
+    }
+
+    if (!matches.length) {
+      results.innerHTML =
+        "<p>Aucun document publié dans cette collection pour le moment.</p>";
+      return;
+    }
+
+    results.innerHTML = matches.map(doc => `
+      <div class="resource">
+        <h3>${escapeHTML(doc.title || "Sans titre")}</h3>
+        <p><strong>Auteur :</strong>
+          ${escapeHTML(doc.authors || "Non renseigné")}
+        </p>
+        <p><strong>Pays :</strong>
+          ${escapeHTML(doc.country || "Non renseigné")}
+        </p>
+        <p><strong>Discipline :</strong>
+          ${escapeHTML(doc.discipline || "Non renseignée")}
+        </p>
+        <p><strong>Type :</strong>
+          ${escapeHTML(doc.document_type || "Non renseigné")}
+        </p>
+        <p><strong>Année :</strong>
+          ${escapeHTML(String(doc.publication_year || "Non renseignée"))}
+        </p>
+        <p>${escapeHTML(doc.abstract || "")}</p>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    console.error("Erreur collection MISHÉA :", error);
+    results.innerHTML =
+      "<p>Impossible de charger cette collection. Réessaie.</p>";
+  }
 }
+
+
 function research() {
   show("Recherche scientifique",`<div class="panel"><h3>Un espace pour la recherche</h3><p>WiderWay ambitionne de faciliter l'accès aux connaissances scientifiques, aux travaux universitaires et aux publications.</p><p>Les fonctions de dépôt et de consultation des publications seront développées dans une prochaine étape.</p></div>`);
   }
