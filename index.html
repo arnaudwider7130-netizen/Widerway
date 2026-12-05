@@ -2259,28 +2259,31 @@ async function misheaCategory(country, category) {
     results.innerHTML = "<p>Erreur : " + error.message + "</p>";
   });
 });
- function search() {
-  const input = document.getElementById("searchInput");
-  const results = document.getElementById("searchResults");
+ function research() {
+  show("Recherche scientifique", `
+    <div class="panel">
+      <h3>Un espace pour la recherche</h3>
+      <p>WiderWay ambitionne de faciliter l'accès aux connaissances scientifiques, aux travaux universitaires et aux publications.</p>
+      <p>Les fonctions de dépôt et de consultation des publications seront développées dans une prochaine étape.</p>
+    </div>
 
-  if (!input || !results) return;
+    <div class="panel">
+      <h3>Recherche dans WiderWay</h3>
+      <p>Retrouve rapidement une matière ou une discipline.</p>
 
-  const query = input.value.toLowerCase().trim();
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Exemple : Biologie, Chimie, Physique..."
+      >
 
-  if (!query) {
-    results.innerHTML = "<p>Entre le nom d'une matière.</p>";
-    return;
-  }
+      <button type="button" onclick="search()">
+        Rechercher →
+      </button>
 
-  const matches = allSubjects().filter(s =>
-    s.toLowerCase().includes(query)
-  );
-
-  results.innerHTML = matches.length
-    ? matches.map(s =>
-        `<div class="resource"><strong>${escapeHTML(s)}</strong></div>`
-      ).join("")
-    : "<p>Aucune matière trouvée.</p>";
+      <div id="searchResults"></div>
+    </div>
+  `);
 }
 function research() {
   show("Recherche scientifique",`<div class="panel"><h3>Un espace pour la recherche</h3><p>WiderWay ambitionne de faciliter l'accès aux connaissances scientifiques, aux travaux universitaires et aux publications.</p><p>Les fonctions de dépôt et de consultation des publications seront développées dans une prochaine étape.</p></div>`);
