@@ -2258,27 +2258,99 @@ async function misheaCategory(country, category) {
     results.innerHTML = "<p>Erreur : " + error.message + "</p>";
   });
 });
+function search() {
+  const input = document.getElementById("searchInput");
+  const results = document.getElementById("searchResults");
 
-function research() {
-  show("Recherche scientifique", `
-    <div class="panel">
-      <h3>Un espace pour la recherche</h3>
-      <p>WiderWay ambitionne de faciliter l'accès aux connaissances scientifiques, aux travaux universitaires et aux publications.</p>
-      <p>Les fonctions de dépôt et de consultation des publications seront développées dans une prochaine étape.</p>
+  if (!input || !results) return;
+
+  const query = input.value.toLowerCase().trim();
+
+  if (!query) {
+    results.innerHTML = "<p>Entre le nom d'une matière.</p>";
+    return;
+  }
+
+  const matches = allSubjects().filter(s =>
+    s.toLowerCase().includes(query)
+  );
+
+  results.innerHTML = matches.length
+    ? matches.map(s =>
+        `<div class="resource"><strong>${escapeHTML(s)}</strong></div>`).join("") : "<p>Aucune matière trouvée.</p>" ;
+ }
+function about() {
+  show("À propos de WiderWay", `
+    <div class="panel" style="text-align:center;padding:28px 18px;">
+      <h2 style="font-size:28px;color:#075c46;">
+        Bienvenue chez WiderWay
+      </h2>
+      <p style="font-size:17px;font-weight:600;">
+        Le savoir ouvre toutes les voies.
+      </p>
+      <p>
+        Une plateforme ouverte sur l'éducation,
+        la science, la formation et l'innovation.
+      </p>
     </div>
 
     <div class="panel">
-      <h3>Recherche dans WiderWay</h3>
-      <p>Retrouve rapidement une matière ou une discipline.</p>
-      <input type="text" id="searchInput" placeholder="Biologie, Chimie, Physique...">
-      <button type="button" onclick="search()">Rechercher →</button>
-      <div id="searchResults"></div>
+      <h3>🌍 Notre vision</h3>
+      <p>
+        Construire un espace numérique accessible où
+        chacun peut apprendre, développer ses compétences,
+        partager ses connaissances et participer au progrès
+        scientifique et humain.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3>🎯 Notre mission</h3>
+      <p>
+        Faciliter l'accès au savoir grâce aux ressources
+        éducatives, aux formations, à la recherche scientifique
+        et aux outils numériques.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h3>🚀 Nos domaines d'action</h3>
+      <ul>
+        <li><strong>Éducation :</strong> apprendre et approfondir ses connaissances.</li>
+        <li><strong>Formation :</strong> développer des compétences utiles.</li>
+        <li><strong>Bibliothèque :</strong> découvrir et partager des ressources.</li>
+        <li><strong>Recherche :</strong> explorer les connaissances scientifiques.</li>
+        <li><strong>Intelligence artificielle :</strong> accompagner l'apprentissage et la réflexion.</li>
+        <li><strong>Communauté :</strong> favoriser le partage et la collaboration.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>🤝 Nos valeurs</h3>
+      <p>
+        Accessibilité · Gratuité · Excellence ·
+        Collaboration · Innovation · Ouverture
+      </p>
+      <p>
+        Nous croyons que le savoir doit être un levier
+        de développement pour les individus et les sociétés.
+      </p>
+    </div>
+
+    <div class="panel" style="text-align:center;">
+      <h3>🌐 Une ambition africaine et mondiale</h3>
+      <p>
+        Partir des réalités et des besoins locaux pour
+        construire une plateforme ouverte aux connaissances,
+        aux talents et aux opportunités du monde entier.
+      </p>
+      <h3 style="color:#075c46;">
+        WiderWay — Connecting Minds. Building Futures.
+      </h3>
     </div>
   `);
-}
-function about() {
-  show("À propos de WiderWay",`<div class="panel"><h3>Notre vision</h3><p>WiderWay est une initiative éducative et scientifique qui vise à rendre le savoir plus accessible.</p><h3>Notre engagement</h3><p>Gratuité, partage des connaissances, collaboration et ouverture scientifique.</p></div>`);
-  }function contact() {
+} 
+  function contact() {
   show("Contact", `
     <div class="panel" style="text-align:center;">
       <h2>Contactez WiderWay</h2>
