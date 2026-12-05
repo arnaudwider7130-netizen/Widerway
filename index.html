@@ -2252,11 +2252,17 @@ async function misheaCategory(country, category) {
   if (!button) return;
 
   const results = document.getElementById("misheaResults");
-  results.innerHTML = "<p>Recherche en cours...</p>";
+  if (!results) return;
 
-  misheaSearchDocuments().catch(error => {
-    results.innerHTML = "<p>Erreur : " + error.message + "</p>";
-  });
+  if (typeof misheaSearchDocuments !== "function") {
+    results.innerHTML = "<p>La fonction de recherche est inaccessible.</p>";
+    return;
+  }
+
+  results.innerHTML = "<p>La fonction de recherche est bien appelée...</p>";
+
+  misheaSearchDocuments();
+});
 });
 function search() {
   const input = document.getElementById("searchInput");
