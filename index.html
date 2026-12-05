@@ -2145,13 +2145,13 @@ async function misheaSearchDocuments() {
         <p>${escapeHTML(doc.abstract || "")}</p>
       </div>
     `).join("");
-
-  } catch (error) {
+} catch (error) {
     console.error("Erreur MISHÉA :", error);
     results.innerHTML =
-      "<p>Une erreur est survenue pendant la recherche. Réessaie.</p>";
+      "<p>Erreur MISHÉA : " +
+      escapeHTML(error.message || String(error)) +
+      "</p>";
   }
-}
 
 async function misheaCategory(country, category) {
   const results = document.getElementById("misheaResults");
