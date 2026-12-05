@@ -2145,7 +2145,8 @@ async function misheaSearchDocuments() {
         <p>${escapeHTML(doc.abstract || "")}</p>
       </div>
     `).join("");
-} catch (error) {
+}
+  catch (error) {
     console.error("Erreur MISHÉA :", error);
     results.innerHTML =
       "<p>Erreur MISHÉA : " +
