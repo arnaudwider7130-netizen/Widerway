@@ -2247,18 +2247,17 @@ async function misheaCategory(country, category) {
       "<p>Impossible de charger cette collection. Réessaie.</p>";
   }
 }
- window.misheaCategory = misheaCategory;
-window.misheaSearchDocuments = misheaSearchDocuments;
  document.addEventListener("click", function(event) {
   const button = event.target.closest("[data-mishea-search]");
-
   if (!button) return;
 
   const results = document.getElementById("misheaResults");
 
-  if (results) {
-    results.innerHTML = "<p>Clic détecté ! Le bouton fonctionne.</p>";
-  }
+  results.innerHTML = "<p>Étape 1 : lancement de la recherche...</p>";
+
+  misheaSearchDocuments().catch(error => {
+    results.innerHTML = "<p>Erreur : " + error.message + "</p>";
+  });
 });
  function search() {
   const input = document.getElementById("searchInput");
