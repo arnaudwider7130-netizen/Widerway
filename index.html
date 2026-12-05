@@ -2263,7 +2263,6 @@ async function misheaCategory(country, category) {
 
   misheaSearchDocuments();
 });
-});
 function search() {
   const input = document.getElementById("searchInput");
   const results = document.getElementById("searchResults");
@@ -2285,16 +2284,6 @@ function search() {
     ? matches.map(s =>
         `<div class="resource"><strong>${escapeHTML(s)}</strong></div>`).join("") : "<p>Aucune matière trouvée.</p>" ;
  }
- document.addEventListener("click", function(event) {
-  const button = event.target.closest("[data-mishea-search]");
-  if (!button) return;
-
-  const results = document.getElementById("misheaResults");
-  results.innerHTML = "<p>Recherche en cours...</p>";
-
-  misheaSearchDocuments().catch(error => {
-    results.innerHTML = "<p>Erreur : " + error.message + "</p>";
-  });
 });
 
 function research() {
