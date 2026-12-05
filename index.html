@@ -1927,9 +1927,7 @@ function library() {
         type="search"
         placeholder="Titre, auteur, discipline, mot-clé..."
       >
-   <button type="button" onclick="misheaSearchDocuments()">
-  Rechercher →
-</button>
+  onclick="document.getElementById('misheaResults').innerHTML = 'Fonction : ' + typeof misheaSearchDocuments" 
     <h2 class="mishea-heading">Explorer les collections</h2>
     <p class="mishea-subtitle">
       Les productions intellectuelles par région.
