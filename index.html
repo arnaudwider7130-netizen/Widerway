@@ -2137,7 +2137,7 @@ async function misheaSubmitDocument(event) {
   const filePath = user.id + "/" + Date.now() + "_" + safeName;
 
   const { error: uploadError } = await client.storage
-    .from("mishea-documents")
+    .from("miseha-documents")
     .upload(filePath, file, {
       contentType: "application/pdf",
       upsert: false
