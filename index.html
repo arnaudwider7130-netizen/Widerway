@@ -2148,7 +2148,7 @@ async function misheaSubmitDocument(event) {
     return;
  }
    const { error: insertError } = await client
-    .from("miseha-documents")
+    .from("mishea_documents")
     .insert({
       title: document.getElementById("misheaTitle").value.trim(),
       authors: document.getElementById("misheaAuthors").value.trim(),
