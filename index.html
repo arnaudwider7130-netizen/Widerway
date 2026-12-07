@@ -2094,7 +2094,83 @@ function library() {
   </div>
   `);
   }
+async function misheaSubmitDocument(event) {
+  event.preventDefault();
 
+  const client = window.widerSupabase;
+  const message = document.getElementById("misheaUploadMessage");
+
+  if (!client) {
+    message.textContent = "Connexion à Supabase indisponible.";
+    return;
+  }
+
+  message.textContent = "Vérification du compte...";
+
+  const { data: authData, error: authError } =
+    await client.auth.getUser();
+
+  if (authError || !authData.user) {
+    message.textContent =
+      "Connecte-toi d'abord à ton compte WiderWay.";
+    return;
+  }
+
+  const user = authData.user;
+  const file = document.getElementById("misheaFile").files[0];
+
+  if (!file || file.type !== "application/pdf") {
+    message.textContent = "Sélectionne un fichier PDF valide.";
+    return;
+  }
+
+  if (file.size > 20 * 1024 * 1024) {
+    message.textContent = "Le PDF dépasse la limite de 20 Mo.";
+    return;
+  }
+
+  message.textContent = "Dépôt du PDF en cours...";
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const filePath = user.id + "/" + Date.now() + "_" + safeName;
+
+  const { error: uploadError } = await client.storage
+    .from("mishea-documents")
+    .upload(filePath, file, {
+      contentType: "application/pdf",
+      upsert: false
+    });
+
+  if (uploadError) {
+    message.textContent = "Erreur de dépôt : " + uploadError.message;
+    return;
+  }
+
+  const { error: insertError } = await client
+    .from("mishea_documents")
+    .insert({
+      title: document.getElementById("misheaTitle").value.trim(),
+      authors: document.getElementById("misheaAuthors").value.trim(),
+      country: document.getElementById("misheaCountry").value.trim(),
+      discipline: document.getElementById("misheaDiscipline").value.trim(),
+      document_type: document.getElementById("misheaType").value,
+      publication_year: Number(document.getElementById("misheaYear").value) || null,
+      abstract: document.getElementById("misheaAbstract").value.trim(),
+      file: filePath,
+      created_by_uuid: user.id,
+      is_published: false
+    });
+
+  if (insertError) {
+    message.textContent =
+      "PDF envoyé, mais enregistrement impossible : " + insertError.message;
+    return;
+  }
+
+  message.textContent =
+    "Document soumis avec succès ! Il attend maintenant la validation.";
+  document.getElementById("misheaUploadForm").reset();
+}
 const misheaDocuments = [
   {
     title: "Exemple de travail sur les sols",
