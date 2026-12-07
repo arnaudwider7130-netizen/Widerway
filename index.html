@@ -2146,6 +2146,7 @@ async function misheaSubmitDocument(event) {
   if (uploadError) {
     message.textContent = "Erreur de dépôt : " + uploadError.message;
     return;
+ }
    const { error: insertError } = await client
     .from("miseha-documents")
     .insert({
