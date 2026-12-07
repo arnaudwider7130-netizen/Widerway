@@ -2034,13 +2034,45 @@ function library() {
       `).join("")}
     </div>
 
-    <h2 class="mishea-heading">Résultats documentaires</h2>
     <h2 class="mishea-heading">📤 Proposer un document</h2>
+
 <div class="mishea-card">
-  <p>Partage un document avec la communauté MISHÉA.</p>
-  <button onclick="coming('Dépôt de documents MISHÉA')">
-    Proposer un PDF →
-  </button>
+  <form id="misheaUploadForm">
+    <label>Titre du document</label>
+    <input id="misheaTitle" type="text" required>
+
+    <label>Auteur(s)</label>
+    <input id="misheaAuthors" type="text" required>
+
+    <label>Pays</label>
+    <input id="misheaCountry" type="text"
+      value="Burkina Faso" required>
+
+    <label>Discipline</label>
+    <input id="misheaDiscipline" type="text" required>
+
+    <label>Type de document</label>
+    <select id="misheaType" required>
+      <option value="">Choisir</option>
+      <option>Livre et ouvrage</option>
+      <option>Mémoire et thèse</option>
+      <option>Travail scientifique</option>
+      <option>Travail littéraire</option>
+      <option>Article scientifique</option>
+    </select>
+
+    <label>Année de publication</label>
+    <input id="misheaYear" type="number" min="1900" max="2100">
+
+    <label>Résumé</label>
+    <textarea id="misheaAbstract"></textarea>
+
+    <label>Fichier PDF (20 Mo maximum)</label>
+    <input id="misheaFile" type="file"
+      accept="application/pdf,.pdf" required>
+
+    <button type="submit">Soumettre mon document</button>
+  </form>
 </div>
 
     <div class="mishea-results" id="misheaResults">
