@@ -2658,24 +2658,22 @@ function community() {
 
     const user = data.user;
     const metadata = user.user_metadata || {};
+const { data: profile, error: profileError } = await client
+  .from("profiles")
+  .select("id, username, full_name, role")
+  .eq("id", user.id)
+  .maybeSingle();
 
-    const { error: profileError } = await client
-      .from("profiles")
-      .upsert({
-        id: user.id,
-        username: metadata.username || ("membre_" + user.id.slice(0, 8)),
-        full_name: metadata.full_name || "",
-        role: metadata.role || "Étudiant",
-        bio: metadata.bio || ""
-      });
+if (profileError) {
+  message.textContent = "Erreur de lecture du profil : " + profileError.message;
+  return;
+}
 
-    if (profileError) {
-      message.textContent = "Connexion réussie, mais problème de profil : " + profileError.message;
-      return;
-    }
-
-    message.textContent = "Bienvenue sur WiderWay ! Tu es connecté.";
-  });
+if (!profile) {
+  message.textContent = "Profil WiderWay introuvable.";
+  return;
+}
+    
 }
 function coming(value) {
   show("Bientôt disponible",`<div class="panel"><p>La section ${escapeHTML(value)} sera développée progressivement sur WiderWay.</p></div>`);
