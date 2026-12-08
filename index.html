@@ -2673,7 +2673,15 @@ if (!profile) {
   message.textContent = "Profil WiderWay introuvable.";
   return;
 }
-     message.textContent = "Bienvenue sur WiderWay ! Tu es connecté.";
+   if (profile.role === "Admin") {
+  message.innerHTML = `
+    Bienvenue sur WiderWay ! Tu es connecté.
+    <br><br>
+    <button data-action="widerAdmin">Ouvrir Wider Admin</button>
+  `;
+} else {
+  message.textContent = "Bienvenue sur WiderWay ! Tu es connecté.";
+}
   });   
 }
  async function widerAdmin() {
