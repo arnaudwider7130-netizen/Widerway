@@ -2748,6 +2748,56 @@ if (!profile) {
 function coming(value) {
   show("Bientôt disponible",`<div class="panel"><p>La section ${escapeHTML(value)} sera développée progressivement sur WiderWay.</p></div>`);
 }
+ async function misheaAdminOpen(docId) {
+  const client = window.widerSupabase;
+
+  const { data: authData } = await client.auth.getUser();
+
+  if (!authData.user) {
+    alert("Connecte-toi d'abord.");
+    return;
+  }
+
+  const { data: profile } = await client
+    .from("profiles")
+    .select("role")
+    .eq("id", authData.user.id)
+    .maybeSingle();
+
+  if (!profile || profile.role !== "Admin") {
+    alert("Accès réservé aux administrateurs.");
+    return;
+  }
+
+  const { data: doc, error } = await client
+    .from("mishea_documents")
+    .select("file_url")
+    .eq("id", docId)
+    .single();
+
+  if (error || !doc) {
+    alert("Document introuvable.");
+    return;
+  }
+
+  const { data: signed, error: signedError } = await client.storage
+    .from("miseha-documents")
+    .createSignedUrl(doc.file_url, 300);
+
+  if (signedError || !signed) {
+    alert("Impossible d'ouvrir le PDF : " + (signedError?.message || ""));
+    return;
+  }
+
+  show("Lecture du document", `
+    <div class="panel">
+      <p>Le lien sécurisé est prêt.</p>
+      <a href="${escapeHTML(signed.signedUrl)}" target="_blank" rel="noopener">
+        <button>Ouvrir le PDF</button>
+      </a>
+    </div>
+  `);
+}
 
 /* =========================================================
    7. ROUTEUR CENTRAL
@@ -2756,7 +2806,7 @@ const actions = {
   home:goHome, back:restorePage, formations, country, university,domain, field, level,
   path, semester, subject, chapter, lesson, lesson2, quiz, quiz2, gradeQuiz,
   resource, supplementary, supplementaryChapter, learningMethods, library,widerai:widerAI,
-  search, research, community, about, contact, coming,widerAdmin 
+  search, research, community, about, contact, coming,widerAdmin ,misheaAdminOpen 
 };
 document.addEventListener("click",event=>{
   const element=event.target.closest("[data-action]");
