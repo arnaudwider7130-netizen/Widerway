@@ -2733,6 +2733,9 @@ if (!profile) {
 <button data-action="misheaAdminOpen" data-value="${escapeHTML(doc.id)}">
   Lire le PDF
 </button>
+<button data-action="misheaAdminApprove" data-value="${escapeHTML(doc.id)}">
+  Valider et publier
+</button>
       </div>
     `).join("")
     : '<div class="panel"><p>Aucun document en attente.</p></div>';
