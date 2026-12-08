@@ -2157,7 +2157,7 @@ async function misheaSubmitDocument(event) {
       document_type: document.getElementById("misheaType").value,
       publication_year: Number(document.getElementById("misheaYear").value) || null,
       abstract: document.getElementById("misheaAbstract").value.trim(),
-      file: filePath,
+      file_url: filePath,
       created_by_uuid: user.id,
       is_published: false
     });
