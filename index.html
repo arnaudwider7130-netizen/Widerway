@@ -2801,7 +2801,41 @@ function coming(value) {
     </div>
   `);
 }
+async function misheaAdminApprove(docId) {
+  const client = window.widerSupabase;
 
+  const { data: authData } = await client.auth.getUser();
+
+  if (!authData.user) {
+    alert("Connecte-toi d'abord.");
+    return;
+  }
+
+  const { data: profile } = await client
+    .from("profiles")
+    .select("role")
+    .eq("id", authData.user.id)
+    .maybeSingle();
+
+  if (!profile || profile.role !== "Admin") {
+    alert("Accès réservé aux administrateurs.");
+    return;
+  }
+
+  const { error } = await client
+    .from("mishea_documents")
+    .update({ is_published: true })
+    .eq("id", docId)
+    .eq("is_published", false);
+
+  if (error) {
+    alert("Erreur de publication : " + error.message);
+    return;
+  }
+
+  alert("Document validé et publié avec succès !");
+  widerAdmin();
+}
 /* =========================================================
    7. ROUTEUR CENTRAL
    ========================================================= */
@@ -2809,7 +2843,7 @@ const actions = {
   home:goHome, back:restorePage, formations, country, university,domain, field, level,
   path, semester, subject, chapter, lesson, lesson2, quiz, quiz2, gradeQuiz,
   resource, supplementary, supplementaryChapter, learningMethods, library,widerai:widerAI,
-  search, research, community, about, contact, coming,widerAdmin ,misheaAdminOpen 
+  search, research, community, about, contact, coming,widerAdmin ,misheaAdminOpen, misheaAdminApprouve 
 };
 document.addEventListener("click",event=>{
   const element=event.target.closest("[data-action]");
