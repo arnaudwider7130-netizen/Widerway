@@ -2730,6 +2730,9 @@ if (!profile) {
         <p>Pays : ${escapeHTML(doc.country || "Non précisé")}</p>
         <p>Année : ${escapeHTML(String(doc.publication_year || "Non précisée"))}</p>
         <p>Statut : En attente de validation</p>
+<button data-action="misheaAdminOpen" data-value="${escapeHTML(doc.id)}">
+  Lire le PDF
+</button>
       </div>
     `).join("")
     : '<div class="panel"><p>Aucun document en attente.</p></div>';
