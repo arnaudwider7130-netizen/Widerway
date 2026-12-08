@@ -2676,6 +2676,64 @@ if (!profile) {
      message.textContent = "Bienvenue sur WiderWay ! Tu es connecté.";
   });   
 }
+ async function widerAdmin() {
+  const client = window.widerSupabase;
+
+  if (!client) {
+    show("Wider Admin", '<div class="panel">Connexion à la base de données impossible.</div>');
+    return;
+  }
+
+  const { data: authData, error: authError } = await client.auth.getUser();
+
+  if (authError || !authData.user) {
+    show("Wider Admin", '<div class="panel">Connecte-toi d’abord à ton compte.</div>');
+    return;
+  }
+
+  const { data: profile, error: profileError } = await client
+    .from("profiles")
+    .select("role")
+    .eq("id", authData.user.id)
+    .maybeSingle();
+
+  if (profileError || !profile || profile.role !== "Admin") {
+    show("Wider Admin", '<div class="panel">Accès réservé aux administrateurs.</div>');
+    return;
+  }
+
+  const { data: documents, error } = await client
+    .from("mishea_documents")
+    .select("id,title,authors,country,discipline,document_type,publication_year,abstract,file_url,created_at,is_published")
+    .eq("is_published", false)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    show("Wider Admin", '<div class="panel">Erreur : ' + escapeHTML(error.message) + '</div>');
+    return;
+  }
+
+  const content = documents.length
+    ? documents.map(doc => `
+      <div class="panel">
+        <h3>${escapeHTML(doc.title || "Sans titre")}</h3>
+        <p>Auteur(s) : ${escapeHTML(doc.authors || "Non précisé")}</p>
+        <p>Discipline : ${escapeHTML(doc.discipline || "Non précisée")}</p>
+        <p>Pays : ${escapeHTML(doc.country || "Non précisé")}</p>
+        <p>Année : ${escapeHTML(String(doc.publication_year || "Non précisée"))}</p>
+        <p>Statut : En attente de validation</p>
+      </div>
+    `).join("")
+    : '<div class="panel"><p>Aucun document en attente.</p></div>';
+
+  show("Wider Admin", `
+    <div class="panel">
+      <h2>Gestion de MISHÉA</h2>
+      <p>Documents en attente : ${documents.length}</p>
+    </div>
+    ${content}
+  `);
+}
 function coming(value) {
   show("Bientôt disponible",`<div class="panel"><p>La section ${escapeHTML(value)} sera développée progressivement sur WiderWay.</p></div>`);
 }
