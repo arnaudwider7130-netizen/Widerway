@@ -2227,7 +2227,7 @@ async function misheaSearchDocuments() {
 
   try {
     const { data, error } = await window.widerSupabase
-      .from("miseha_documents")
+      .from("mishea_documents")
       .select("id,title,authors,country,discipline,document_type,publication_year,abstract,source_url")
       .eq("is_published", true)
       .or(
