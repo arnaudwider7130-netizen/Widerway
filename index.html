@@ -2388,20 +2388,31 @@ async function misheaCategory(country, category) {
     if (!doc || !doc.file_url) {
       throw new Error("Fichier introuvable.");
     }
-
     const { data: signed, error: signedError } = await client.storage
       .from("miseha-documents")
-      .createSignedUrl(doc.file_url, 300, { download: true });
+      .createSignedUrl(doc.file_url, 300);
 
     if (signedError) throw signedError;
 
+    const { data: download, error: downloadError } = await client.storage
+      .from("miseha-documents")
+      .createSignedUrl(doc.file_url, 300, { download: true });
+
+    if (downloadError) throw downloadError;
+
     button.outerHTML = `
-      <a href="${escapeHTML(signed.signedUrl)}"
-         target="_blank"
-         rel="noopener">
-        📖 Ouvrir le PDF
-      </a>
+      <div>
+        <a href="${escapeHTML(signed.signedUrl)}"
+           target="_blank" rel="noopener">
+          📖 Ouvrir le PDF
+        </a>
+        <a href="${escapeHTML(download.signedUrl)}"
+           target="_blank" rel="noopener">
+          ⬇️ Télécharger le PDF
+        </a>
+      </div>
     `;
+    
 
   } catch (error) {
     console.error("Erreur lecture MISHÉA :", error);
