@@ -2365,6 +2365,51 @@ async function misheaCategory(country, category) {
       "<p>Impossible de charger cette collection. Réessaie.</p>";
   }
 }
+ async function misheaReadDocument(docId, button) {
+  const client = window.widerSupabase;
+
+  if (!client || !button) {
+    alert("Connexion à la bibliothèque indisponible.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Préparation du PDF...";
+
+  try {
+    const { data: doc, error } = await client
+      .from("mishea_documents")
+      .select("file_url")
+      .eq("id", docId)
+      .eq("is_published", true)
+      .single();
+
+    if (error) throw error;
+    if (!doc || !doc.file_url) {
+      throw new Error("Fichier introuvable.");
+    }
+
+    const { data: signed, error: signedError } = await client.storage
+      .from("miseha-documents")
+      .createSignedUrl(doc.file_url, 300);
+
+    if (signedError) throw signedError;
+
+    button.outerHTML = `
+      <a href="${escapeHTML(signed.signedUrl)}"
+         target="_blank"
+         rel="noopener">
+        📖 Ouvrir le PDF
+      </a>
+    `;
+
+  } catch (error) {
+    console.error("Erreur lecture MISHÉA :", error);
+    button.disabled = false;
+    button.textContent = "Réessayer la lecture";
+    alert("Impossible d'ouvrir le document : " + error.message);
+  }
+}
  document.addEventListener("click", function(event) {
   const button = event.target.closest("[data-mishea-search]");
   if (!button) return;
