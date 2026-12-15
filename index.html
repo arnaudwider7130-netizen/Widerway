@@ -2391,7 +2391,7 @@ async function misheaCategory(country, category) {
 
     const { data: signed, error: signedError } = await client.storage
       .from("miseha-documents")
-      .createSignedUrl(doc.file_url, 300);
+      .createSignedUrl(doc.file_url, 300, { download: true });
 
     if (signedError) throw signedError;
 
