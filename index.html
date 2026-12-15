@@ -2228,7 +2228,7 @@ async function misheaSearchDocuments() {
   try {
     const { data, error } = await window.widerSupabase
       .from("mishea_documents")
-      .select("id,title,authors,country,discipline,document_type,publication_year,abstract,source_url")
+      .select("id,title,authors,country,discipline,document_type,publication_year,abstract,file_url")
       .eq("is_published", true)
       .or(
         `title.ilike.%${query}%,authors.ilike.%${query}%,country.ilike.%${query}%,discipline.ilike.%${query}%,document_type.ilike.%${query}%`
@@ -2296,7 +2296,7 @@ async function misheaCategory(country, category) {
   try {
     const { data, error } = await client
       .from("mishea_documents")
-      .select("id,title,authors,country,discipline,document_type,publication_year,abstract,source_url")
+      .select("id,title,authors,country,discipline,document_type,publication_year,abstract,file_url")
       .eq("is_published", true)
       .limit(200);
 
