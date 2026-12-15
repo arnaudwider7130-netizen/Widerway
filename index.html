@@ -2252,7 +2252,7 @@ async function misheaSearchDocuments() {
         <p><strong>Type :</strong> ${escapeHTML(doc.document_type || "Non renseigné")}</p>
         <p><strong>Année :</strong> ${escapeHTML(String(doc.publication_year || "Non renseignée"))}</p>
         <p>${escapeHTML(doc.abstract || "")}</p>
-        <button type="button" onclick="misheaReadDocument('${escapeHTML(doc.id)}')">
+        <button type="button" onclick="misheaReadDocument('${escapeHTML(doc.id)}', this)">
   📖 Lire le document
 </button>
       </div>
@@ -2353,7 +2353,7 @@ async function misheaCategory(country, category) {
           ${escapeHTML(String(doc.publication_year || "Non renseignée"))}
         </p>
         <p>${escapeHTML(doc.abstract || "")}</p>
-        <button type="button" onclick="misheaReadDocument('${escapeHTML(doc.id)}')">
+        <button type="button" onclick="misheaReadDocument('${escapeHTML(doc.id)}', this)">
   📖 Lire le document
 </button>
       </div>
