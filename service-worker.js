@@ -1,4 +1,4 @@
-
+// Test de mise à jour automatique WiderWay
 const CACHE_NAME = "widerway-v3";
 
 const CORE_ASSETS = [
