@@ -1,14 +1,16 @@
-const CACHE_NAME = "widerway-v2";
 
-const ASSETS = [
+const CACHE_NAME = "widerway-v3";
+
+const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-
-  "./image/logo-widerway.png",
   "./image/icon-192.png",
-  "./image/icon-512.png",
+  "./image/icon-512.png"
+];
 
+const OPTIONAL_ASSETS = [
+  "./image/logo-widerway.png",
   "./image/mpci-banner(1).png",
   "./image/ujkz- banner.png",
   "./image/unb-banner.png",
@@ -20,47 +22,81 @@ const ASSETS = [
   "./image/uts-banner.jpg"
 ];
 
-// Installation
+// INSTALLATION
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache =>
-      cache.addAll(ASSETS)
-    )
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
 
-  self.skipWaiting();
+    // Les fichiers essentiels sont prioritaires.
+    await cache.addAll(CORE_ASSETS);
+
+    // Les images sont mises en cache individuellement.
+    await Promise.allSettled(
+      OPTIONAL_ASSETS.map(async asset => {
+        try {
+          const response = await fetch(asset);
+          if (response.ok) {
+            await cache.put(asset, response);
+          }
+        } catch (error) {
+          console.warn("Image non mise en cache :", asset);
+        }
+      })
+    );
+
+    await self.skipWaiting();
+  })());
 });
 
-// Activation
+// ACTIVATION
 self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      )
-    )
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
 
-  self.clients.claim();
+    await Promise.all(
+      keys
+        .filter(key =>
+          key.startsWith("widerway-") &&
+          key !== CACHE_NAME
+        )
+        .map(key => caches.delete(key))
+    );
+
+    await self.clients.claim();
+  })());
 });
 
-// Navigation et ressources
+// CHARGEMENT DES PAGES ET RESSOURCES
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
 
-  event.respondWith(
-    fetch(event.request)
-      .then(response => {
-        if (response.ok && new URL(event.request.url).origin === self.location.origin) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache =>
-            cache.put(event.request, copy)
-          );
-        }
-        return response;
-      })
-      .catch(() => caches.match(event.request))
-  );
+  const url = new URL(event.request.url);
+
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(event.request);
+
+      if (response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(event.request, response.clone());
+      }
+
+      return response;
+    } catch (error) {
+      const cached = await caches.match(event.request);
+
+      if (cached) return cached;
+
+      if (event.request.mode === "navigate") {
+        return await caches.match("./index.html");
+      }
+
+      return new Response("Ressource indisponible hors ligne.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8" }
+      });
+    }
+  })());
 });
