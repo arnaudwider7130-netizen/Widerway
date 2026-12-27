@@ -1614,6 +1614,10 @@ function subject(value) {
   if(isSVT && value==="Histoire approfondie de la biologie") {
     supplementary(value); return;
   }
+if(isSVT && value==="Atomistique") {
+  atomistique();
+  return;
+} 
   const html=`<div class="panel"><h3>${escapeHTML(value)}</h3><p>Bienvenue dans l'espace consacré à cette matière.</p><p class="small">Les ressources pédagogiques seront ajoutées progressivement.</p></div>
   <div class="grid">
     ${makeCard("Cours","Leçons et supports pédagogiques.","resource","Cours")}
