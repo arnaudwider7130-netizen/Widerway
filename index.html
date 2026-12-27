@@ -1851,6 +1851,152 @@ if(isSVT && value==="Atomistique") {
   `;
   show("Atomistique", html, "SVT → L1 → S1");
 }
+
+const atomistiqueQuestions = [
+  {
+    q: "Quel est le numéro atomique Z ?",
+    a: ["Le nombre de neutrons", "Le nombre de protons", "Le nombre total de nucléons"],
+    c: 1,
+    e: "Z représente le nombre de protons du noyau."
+  },
+  {
+    q: "Combien de neutrons possède l'atome ²³₁₁Na ?",
+    a: ["11", "12", "23"],
+    c: 1,
+    e: "N = A − Z = 23 − 11 = 12."
+  },
+  {
+    q: "Quelle est la valeur approximative du nombre d'Avogadro ?",
+    a: ["6,022 × 10²³", "3,14 × 10²", "9,11 × 10⁻³¹"],
+    c: 0,
+    e: "Une mole contient environ 6,022 × 10²³ entités."
+  },
+  {
+    q: "Deux isotopes d'un même élément ont :",
+    a: ["Le même nombre de neutrons", "Le même nombre de protons", "Des numéros atomiques différents"],
+    c: 1,
+    e: "Les isotopes ont le même Z, mais des nombres de neutrons différents."
+  },
+  {
+    q: "Quelle particule est émise lors d'une désintégration alpha ?",
+    a: ["Un noyau d'hélium", "Un électron", "Un proton seul"],
+    c: 0,
+    e: "Une particule alpha contient deux protons et deux neutrons."
+  },
+  {
+    q: "Lors d'une désintégration bêta moins, le neutron devient :",
+    a: ["Un proton", "Un électron", "Un noyau d'hélium"],
+    c: 0,
+    e: "Un neutron se transforme en proton avec émission d'un électron et d'un antineutrino."
+  },
+  {
+    q: "Que représente la demi-vie radioactive ?",
+    a: ["Le temps pour que tous les noyaux disparaissent", "Le temps pour que la moitié des noyaux se désintègrent", "La masse initiale du noyau"],
+    c: 1,
+    e: "La demi-vie est la durée nécessaire pour que la moitié des noyaux initiaux se désintègrent."
+  },
+  {
+    q: "Quelle relation exprime l'énergie liée au défaut de masse ?",
+    a: ["E = mc²", "A = Z + N", "N = n × NA"],
+    c: 0,
+    e: "La relation d'Einstein est E = Δm × c²."
+  },
+  {
+    q: "La fission nucléaire correspond à :",
+    a: ["L'union de deux noyaux légers", "La division d'un noyau lourd", "La perte d'un électron"],
+    c: 1,
+    e: "La fission est la division d'un noyau lourd en noyaux plus légers."
+  },
+  {
+    q: "La fusion nucléaire est notamment à l'origine de l'énergie :",
+    a: ["Des étoiles", "Des piles ordinaires", "Des réactions de dissolution"],
+    c: 0,
+    e: "La fusion de noyaux légers produit l'énergie des étoiles."
+  }
+];
+
+function atomistiqueQuiz() {
+  let html = `
+    <div class="panel">
+      <span class="tag">ÉVALUATION — L1 SVT</span>
+      <h3>QCM — Architecture de la matière</h3>
+      <p>10 questions. Une seule bonne réponse par question.</p>
+    </div>
+    <form id="atomistiqueQuizForm">
+  `;
+
+  atomistiqueQuestions.forEach((q, i) => {
+    html += `
+      <div class="panel">
+        <h4>Question ${i + 1}</h4>
+        <p>${q.q}</p>
+        ${q.a.map((answer, j) => `
+          <label style="display:block;margin:10px 0">
+            <input type="radio" name="atomq${i}" value="${j}">
+            ${answer}
+          </label>
+        `).join("")}
+      </div>
+    `;
+  });
+
+  html += `
+      <button type="button" class="action" data-action="gradeAtomistiqueQuiz">
+        Corriger mes réponses
+      </button>
+    </form>
+    <div id="atomistiqueQuizResult"></div>
+    <div class="panel">
+      <button class="action" data-action="subject" data-value="Atomistique">
+        Retour au cours
+      </button>
+    </div>
+  `;
+
+  show("QCM — Architecture de la matière", html,
+       "SVT → L1 → S1 → Atomistique");
+}
+
+function gradeAtomistiqueQuiz() {
+  const form = document.getElementById("atomistiqueQuizForm");
+  const result = document.getElementById("atomistiqueQuizResult");
+  if (!form || !result) return;
+
+  let score = 0;
+  let corrections = "";
+
+  atomistiqueQuestions.forEach((q, i) => {
+    const selected = form.querySelector(
+      `input[name="atomq${i}"]:checked`
+    );
+    const correct = selected && Number(selected.value) === q.c;
+
+    if (correct) score++;
+
+    corrections += `
+      <div class="panel">
+        <h4>Question ${i + 1} — ${correct ? "Bonne réponse" : "À revoir"}</h4>
+        <p><strong>Réponse attendue :</strong> ${q.a[q.c]}</p>
+        <p>${q.e}</p>
+      </div>
+    `;
+  });
+
+  result.innerHTML = `
+    <div class="panel">
+      <h3>Résultat : ${score}/10</h3>
+      <p>Note : ${score * 2}/20</p>
+      <p>${score >= 8 ? "Excellent travail !" :
+        score >= 5 ? "Bon effort. Continue tes révisions." :
+        "Reprends le cours et entraîne-toi encore."}</p>
+    </div>
+    <h3>Corrections détaillées</h3>
+    ${corrections}
+  `;
+
+  result.scrollIntoView({behavior:"smooth"});
+}
+ 
 function supplementary(value) {
   const item=complementaryResources[value];
   let html=`<div class="panel"><span class="tag">${escapeHTML(item.label)}</span><h3>${escapeHTML(value)}</h3><p>${escapeHTML(item.description)}</p></div><div class="grid">`;
