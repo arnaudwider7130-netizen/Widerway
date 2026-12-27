@@ -1627,410 +1627,547 @@ if(isSVT && value==="Atomistique") {
   </div>`;
   show(value,html,selectedField+" → "+selectedLevel+" → "+selectedSemester);
 }
- function atomistique() {
+
+function atomistique() {
   const html = `
-  <div class="panel">
-    <span class="tag">SVT — L1 — Semestre 1</span>
-    <h3>Atomistique</h3>
-    <p>L'atomistique étudie la constitution de la matière, la structure des atomes, la répartition des électrons et la classification périodique des éléments.</p>
-    <h4>Objectifs du cours</h4>
-    <ul>
-      <li>Décrire la composition de l'atome.</li>
-      <li>Comprendre les modèles atomiques et la radioactivité.</li>
-      <li>Expliquer les niveaux d'énergie et les nombres quantiques.</li>
-      <li>Établir une configuration électronique.</li>
-      <li>Comprendre la classification périodique.</li>
-    </ul>
-  </div>
-  
-  <div class="panel">
-    <span class="tag">SVT — L1 — Semestre 1</span>
-    <h3>Atomistique</h3>
-    <p>L'atomistique étudie la constitution de la matière, la structure des atomes, la répartition des électrons et la classification périodique des éléments.</p>
-    <h4>Objectifs du cours</h4>
-    <ul>
-      <li>Décrire la composition de l'atome.</li>
-      <li>Comprendre les modèles atomiques et la radioactivité.</li>
-      <li>Expliquer les niveaux d'énergie et les nombres quantiques.</li>
-      <li>Établir une configuration électronique.</li>
-      <li>Comprendre la classification périodique.</li>
-    </ul>
-  </div>
+    <section class="course-content">
 
-  <div class="panel">
-    <h3>Chapitre I — Architecture de la matière</h3>
-    <h4>1. Constitution de l'atome</h4>
-    <p>L'atome est constitué d'un noyau central et d'électrons qui se trouvent autour de lui.</p>
-    <ul>
-      <li><strong>Proton :</strong> charge positive.</li>
-      <li><strong>Neutron :</strong> charge électrique nulle.</li>
-      <li><strong>Électron :</strong> charge négative.</li>
-    </ul>
-    <p>Le numéro atomique Z représente le nombre de protons. Le nombre de masse A représente le nombre total de protons et de neutrons.</p>
-    <div class="formula">A = Z + N<br>N = A − Z</div>
-    <h4>2. Isotopes et masse atomique</h4>
-    <p>Les isotopes sont des atomes d'un même élément qui possèdent le même nombre de protons, mais des nombres de neutrons différents.</p>
-    <p>La masse atomique moyenne dépend des masses des isotopes et de leurs abondances naturelles.</p>
-    <h4>3. Radioactivité</h4>
-    <p>La radioactivité correspond à la transformation spontanée de noyaux instables.</p>
-    <ul>
-      <li><strong>Alpha (α) :</strong> émission d'un noyau d'hélium.</li>
-      <li><strong>Bêta moins (β⁻) :</strong> transformation d'un neutron en proton avec émission d'un électron.</li>
-      <li><strong>Bêta plus (β⁺) :</strong> transformation d'un proton en neutron avec émission d'un positon.</li>
-    </ul>
-    <div class="formula">λ = ln(2) / T</div>
-    <p>λ est la constante radioactive et T la période radioactive.</p>
-    <h4>4. Énergie nucléaire</h4>
-    <p>La différence entre la masse des constituants séparés et la masse du noyau formé est liée à l'énergie de liaison.</p>
-    <div class="formula">E = Δm × c²</div>
-    <p>La fission correspond à la division d'un noyau lourd. La fusion correspond à l'association de noyaux légers.</p>
-  </div>
-
-  
-const atomistiqueQuestions = [
-  {
-    q: "Quel est le numéro atomique Z ?",
-    a: ["Le nombre de neutrons", "Le nombre de protons", "Le nombre total de nucléons"],
-    c: 1,
-    e: "Z représente le nombre de protons du noyau."
-  },
-  {
-    q: "Combien de neutrons possède l'atome ²³₁₁Na ?",
-    a: ["11", "12", "23"],
-    c: 1,
-    e: "N = A − Z = 23 − 11 = 12."
-  },
-  {
-    q: "Quelle est la valeur approximative du nombre d'Avogadro ?",
-    a: ["6,022 × 10²³", "3,14 × 10²", "9,11 × 10⁻³¹"],
-    c: 0,
-    e: "Une mole contient environ 6,022 × 10²³ entités."
-  },
-  {
-    q: "Deux isotopes d'un même élément ont :",
-    a: ["Le même nombre de neutrons", "Le même nombre de protons", "Des numéros atomiques différents"],
-    c: 1,
-    e: "Les isotopes ont le même Z, mais des nombres de neutrons différents."
-  },
-  {
-    q: "Quelle particule est émise lors d'une désintégration alpha ?",
-    a: ["Un noyau d'hélium", "Un électron", "Un proton seul"],
-    c: 0,
-    e: "Une particule alpha contient deux protons et deux neutrons."
-  },
-  {
-    q: "Lors d'une désintégration bêta moins, le neutron devient :",
-    a: ["Un proton", "Un électron", "Un noyau d'hélium"],
-    c: 0,
-    e: "Un neutron se transforme en proton avec émission d'un électron et d'un antineutrino."
-  },
-  {
-    q: "Que représente la demi-vie radioactive ?",
-    a: ["Le temps pour que tous les noyaux disparaissent", "Le temps pour que la moitié des noyaux se désintègrent", "La masse initiale du noyau"],
-    c: 1,
-    e: "La demi-vie est la durée nécessaire pour que la moitié des noyaux initiaux se désintègrent."
-  },
-  {
-    q: "Quelle relation exprime l'énergie liée au défaut de masse ?",
-    a: ["E = mc²", "A = Z + N", "N = n × NA"],
-    c: 0,
-    e: "La relation d'Einstein est E = Δm × c²."
-  },
-  {
-    q: "La fission nucléaire correspond à :",
-    a: ["L'union de deux noyaux légers", "La division d'un noyau lourd", "La perte d'un électron"],
-    c: 1,
-    e: "La fission est la division d'un noyau lourd en noyaux plus légers."
-  },
-  {
-    q: "La fusion nucléaire est notamment à l'origine de l'énergie :",
-    a: ["Des étoiles", "Des piles ordinaires", "Des réactions de dissolution"],
-    c: 0,
-    e: "La fusion de noyaux légers produit l'énergie des étoiles."
-  }
-];
-
-function atomistiqueQuiz() {
-  let html = `
-    <div class="panel">
-      <span class="tag">ÉVALUATION — L1 SVT</span>
-      <h3>QCM — Architecture de la matière</h3>
-      <p>10 questions. Une seule bonne réponse par question.</p>
-    </div>
-    <form id="atomistiqueQuizForm">
-  `;
-
-  atomistiqueQuestions.forEach((q, i) => {
-    html += `
-      <div class="panel">
-        <h4>Question ${i + 1}</h4>
-        <p>${q.q}</p>
-        ${q.a.map((answer, j) => `
-          <label style="display:block;margin:10px 0">
-            <input type="radio" name="atomq${i}" value="${j}">
-            ${answer}
-          </label>
-        `).join("")}
+      <div class="course-intro">
+        <h2>ATOMISTIQUE</h2>
+        <p><strong>Niveau :</strong> Licence 1 – Sciences de la Vie et de la Terre</p>
+        <p>
+          L'atomistique est la partie de la chimie qui étudie la structure
+          de l'atome, l'organisation des électrons et les propriétés des éléments.
+        </p>
+        <p>
+          Ce cours présente les notions essentielles pour comprendre
+          la matière et son organisation à l'échelle microscopique.
+        </p>
       </div>
-    `;
-  });
 
-  html += `
-      <button type="button" class="action" data-action="gradeAtomistiqueQuiz">
-        Corriger mes réponses
-      </button>
-    </form>
-    <div id="atomistiqueQuizResult"></div>
-    <div class="panel">
-      <button class="action" data-action="subject" data-value="Atomistique">
-        Retour au cours
-      </button>
-    </div>
-  `;
+      <h2>Objectifs du cours</h2>
+      <ul>
+        <li>Décrire la structure de l'atome et de son noyau.</li>
+        <li>Comprendre les modèles historiques de l'atome.</li>
+        <li>Expliquer la quantification de l'énergie électronique.</li>
+        <li>Établir une configuration électronique.</li>
+        <li>Comprendre l'organisation du tableau périodique.</li>
+      </ul>
 
-  show("QCM — Architecture de la matière", html,
-       "SVT → L1 → S1 → Atomistique");
-}
+      <hr>
 
-function gradeAtomistiqueQuiz() {
-  const form = document.getElementById("atomistiqueQuizForm");
-  const result = document.getElementById("atomistiqueQuizResult");
-  if (!form || !result) return;
+      <h2>CHAPITRE I – ARCHITECTURE DE LA MATIÈRE</h2>
 
-  let score = 0;
-  let corrections = "";
+      <h3>1. Structure générale de l'atome</h3>
+      <p>
+        Un atome est constitué d'un noyau central entouré d'électrons.
+        Le noyau contient des protons, chargés positivement, et des neutrons,
+        électriquement neutres. Les électrons portent une charge négative.
+      </p>
 
-  atomistiqueQuestions.forEach((q, i) => {
-    const selected = form.querySelector(
-      `input[name="atomq${i}"]:checked`
-    );
-    const correct = selected && Number(selected.value) === q.c;
+      <ul>
+        <li><strong>Proton :</strong> charge +1, masse approximative 1 u.</li>
+        <li><strong>Neutron :</strong> charge nulle, masse approximative 1 u.</li>
+        <li><strong>Électron :</strong> charge −1, masse beaucoup plus faible.</li>
+      </ul>
 
-    if (correct) score++;
+      <p>
+        Dans un atome électriquement neutre, le nombre de protons est égal
+        au nombre d'électrons.
+      </p>
 
-    corrections += `
-      <div class="panel">
-        <h4>Question ${i + 1} — ${correct ? "Bonne réponse" : "À revoir"}</h4>
-        <p><strong>Réponse attendue :</strong> ${q.a[q.c]}</p>
-        <p>${q.e}</p>
+      <h3>2. Numéro atomique et nombre de masse</h3>
+      <p>
+        Le numéro atomique Z représente le nombre de protons.
+        Le nombre de masse A correspond au nombre total de nucléons,
+        c'est-à-dire les protons et les neutrons.
+      </p>
+
+      <p><strong>Relation fondamentale :</strong></p>
+      <p class="formula">A = Z + N ; donc N = A − Z</p>
+
+      <p>
+        N représente le nombre de neutrons. Un élément chimique est identifié
+        par son numéro atomique Z.
+      </p>
+
+      <h3>3. Isotopes</h3>
+      <p>
+        Les isotopes sont des atomes d'un même élément chimique qui possèdent
+        le même nombre de protons, mais des nombres de neutrons différents.
+      </p>
+      <p>
+        Ils ont donc le même numéro atomique Z, mais des nombres de masse A différents.
+      </p>
+
+      <h3>4. La mole et la constante d'Avogadro</h3>
+      <p>
+        La mole est une unité de quantité de matière. Une mole contient
+        environ 6,022 × 10²³ entités élémentaires.
+      </p>
+      <p class="formula">N = n × Nₐ</p>
+      <ul>
+        <li>N : nombre d'entités.</li>
+        <li>n : quantité de matière en mole.</li>
+        <li>Nₐ : constante d'Avogadro, 6,022 × 10²³ mol⁻¹.</li>
+      </ul>
+
+      <h3>5. Masse atomique moyenne</h3>
+      <p>
+        Dans la nature, un élément peut être constitué de plusieurs isotopes.
+        Sa masse atomique moyenne dépend de la masse de chaque isotope
+        et de son abondance naturelle.
+      </p>
+      <p class="formula">
+        Masse moyenne = Σ (masse isotopique × abondance relative)
+      </p>
+      <p>
+        Les abondances relatives doivent être exprimées sous forme décimale
+        et leur somme doit être égale à 1.
+      </p>
+
+      <h3>6. Radioactivité</h3>
+      <p>
+        La radioactivité est la transformation spontanée d'un noyau instable
+        en un noyau plus stable, accompagnée d'une émission de particules
+        ou de rayonnements.
+      </p>
+      <ul>
+        <li><strong>Radioactivité alpha (α) :</strong> émission d'un noyau d'hélium.</li>
+        <li><strong>Radioactivité bêta moins (β⁻) :</strong> transformation d'un neutron en proton avec émission d'un électron.</li>
+        <li><strong>Radioactivité bêta plus (β⁺) :</strong> transformation d'un proton en neutron avec émission d'un positon.</li>
+      </ul>
+
+      <h3>7. Décroissance radioactive</h3>
+      <p>
+        Le nombre de noyaux radioactifs diminue au cours du temps.
+        La période radioactive, ou demi-vie, est la durée nécessaire
+        pour que la moitié des noyaux radioactifs initiaux se désintègrent.
+      </p>
+      <p class="formula">N(t) = N₀ e⁻λᵗ</p>
+      <p class="formula">λ = ln(2) / T</p>
+      <p>
+        N₀ est le nombre initial de noyaux, λ la constante radioactive
+        et T la demi-vie.
+      </p>
+
+      <h3>8. Énergie nucléaire</h3>
+      <p>
+        La masse d'un noyau est légèrement inférieure à la somme des masses
+        de ses constituants séparés. Cette différence est appelée défaut de masse.
+        Elle correspond à une énergie de liaison.
+      </p>
+      <p class="formula">E = Δm × c²</p>
+      <p>
+        La fission correspond à la division d'un noyau lourd en noyaux plus légers.
+        La fusion correspond à l'union de noyaux légers pour former un noyau plus lourd.
+      </p>
+
+      <hr>
+
+      <h2>CHAPITRE II – STRUCTURE DE L'ATOME</h2>
+
+      <h3>1. Modèle de Thomson</h3>
+      <p>
+        Le modèle de Thomson représente l'atome comme une sphère de charge
+        positive dans laquelle sont répartis des électrons négatifs.
+        L'ensemble est électriquement neutre.
+      </p>
+
+      <h3>2. Modèle de Rutherford</h3>
+      <p>
+        Rutherford montre que l'atome possède un noyau central très petit,
+        dense et chargé positivement. Les électrons occupent l'espace autour
+        du noyau. La majeure partie du volume atomique est constituée de vide.
+      </p>
+      <p>
+        Cependant, ce modèle ne permet pas d'expliquer correctement
+        la stabilité de l'atome ni les spectres de raies.
+      </p>
+
+      <h3>3. Modèle de Bohr</h3>
+      <p>
+        Bohr propose que les électrons ne peuvent occuper que certaines
+        orbites autorisées, correspondant à des niveaux d'énergie déterminés.
+        Sur une orbite autorisée, l'électron ne rayonne pas d'énergie.
+      </p>
+      <p>
+        Un électron peut passer d'un niveau à un autre en absorbant
+        ou en émettant un photon.
+      </p>
+      <p class="formula">ΔE = E₂ − E₁ = hν</p>
+      <p class="formula">mvr = nh / 2π</p>
+      <ul>
+        <li>h : constante de Planck.</li>
+        <li>ν : fréquence du rayonnement.</li>
+        <li>n : nombre quantique principal.</li>
+      </ul>
+
+      <h3>4. Énergie des niveaux de l'atome d'hydrogène</h3>
+      <p>
+        Pour l'atome d'hydrogène, l'énergie de l'électron dans le niveau n
+        est donnée par :
+      </p>
+      <p class="formula">Eₙ = −13,6 / n² eV</p>
+      <p>
+        Le signe négatif indique que l'électron est lié au noyau.
+        Plus n augmente, plus l'énergie se rapproche de zéro.
+      </p>
+
+      <h3>5. Spectre d'émission de l'hydrogène</h3>
+      <p>
+        Lorsqu'un électron passe d'un niveau d'énergie élevé vers un niveau
+        inférieur, il émet un photon. Les différentes transitions produisent
+        des raies spectrales caractéristiques.
+      </p>
+      <p>
+        La relation de Rydberg permet de déterminer la longueur d'onde
+        du rayonnement émis ou absorbé :
+      </p>
+      <p class="formula">
+        1/λ = Rₕ (1/n₁² − 1/n₂²)
+      </p>
+      <p>
+        Pour une émission, n₂ est supérieur à n₁.
+        La série de Balmer correspond aux transitions qui aboutissent
+        au niveau n₁ = 2.
+      </p>
+
+      <h3>6. Atomes et ions hydrogénoïdes</h3>
+      <p>
+        Un ion hydrogénoïde est une espèce chimique qui ne possède
+        qu'un seul électron, comme He⁺ ou Li²⁺.
+      </p>
+      <p class="formula">Eₙ = −13,6 × Z² / n² eV</p>
+      <p>
+        Z représente le numéro atomique. L'énergie dépend donc
+        du numéro atomique et du niveau occupé.
+      </p>
+
+      <h3>7. Perfectionnement du modèle atomique</h3>
+      <p>
+        Sommerfeld complète le modèle de Bohr en introduisant
+        des orbites de formes différentes et un nombre quantique secondaire.
+      </p>
+      <p>
+        L'effet Zeeman correspond à la séparation de certaines raies
+        spectrales sous l'influence d'un champ magnétique.
+      </p>
+
+      <h3>8. Dualité onde-corpuscule</h3>
+      <p>
+        La matière présente à la fois des propriétés corpusculaires
+        et ondulatoires. Selon l'hypothèse de de Broglie, une particule
+        en mouvement possède une longueur d'onde associée.
+      </p>
+      <p class="formula">λ = h / p = h / mv</p>
+
+      <h3>9. Les quatre nombres quantiques</h3>
+      <p>
+        L'état d'un électron dans un atome est décrit par quatre nombres quantiques :
+      </p>
+      <ul>
+        <li><strong>n – Nombre quantique principal :</strong> indique la couche électronique et le niveau d'énergie.</li>
+        <li><strong>l – Nombre quantique secondaire :</strong> précise la sous-couche et la forme de l'orbitale. Il varie de 0 à n − 1.</li>
+        <li><strong>mₗ – Nombre quantique magnétique :</strong> précise l'orientation de l'orbitale. Il varie de −l à +l.</li>
+        <li><strong>mₛ – Nombre quantique de spin :</strong> prend deux valeurs possibles : +1/2 ou −1/2.</li>
+      </ul>
+
+      <p>
+        Correspondance des sous-couches : s pour l = 0, p pour l = 1,
+        d pour l = 2 et f pour l = 3.
+      </p>
+
+      <hr>
+
+      <h2>CHAPITRE III – CONFIGURATION ÉLECTRONIQUE</h2>
+
+      <h3>1. Définition</h3>
+      <p>
+        La configuration électronique décrit la répartition des électrons
+        d'un atome ou d'un ion dans les différentes couches et sous-couches.
+        Elle permet de comprendre les propriétés chimiques des éléments.
+      </p>
+
+      <h3>2. Couches et sous-couches électroniques</h3>
+      <p>
+        Les électrons occupent des couches désignées par le nombre quantique
+        principal n. Chaque couche contient des sous-couches s, p, d ou f.
+      </p>
+      <ul>
+        <li>s : maximum 2 électrons.</li>
+        <li>p : maximum 6 électrons.</li>
+        <li>d : maximum 10 électrons.</li>
+        <li>f : maximum 14 électrons.</li>
+      </ul>
+      <p>
+        Une orbitale peut contenir au maximum deux électrons de spins opposés.
+      </p>
+
+      <h3>3. Règle de remplissage de Klechkowski</h3>
+      <p>
+        Les électrons occupent d'abord les sous-couches de plus faible énergie.
+        L'ordre de remplissage est déterminé principalement par la règle
+        de n + l. En cas d'égalité, la sous-couche ayant le plus petit n
+        est remplie en premier.
+      </p>
+      <p class="formula">
+        Ordre usuel : 1s – 2s – 2p – 3s – 3p – 4s – 3d – 4p – 5s
+      </p>
+
+      <h3>4. Principe d'exclusion de Pauli</h3>
+      <p>
+        Deux électrons d'un même atome ne peuvent pas posséder
+        les quatre mêmes nombres quantiques. Une orbitale contient donc
+        au maximum deux électrons de spins opposés.
+      </p>
+
+      <h3>5. Règle de Hund</h3>
+      <p>
+        Dans des orbitales de même énergie, les électrons occupent d'abord
+        séparément les orbitales avec des spins parallèles avant de s'apparier.
+      </p>
+
+      <h3>6. Exemples de configurations électroniques</h3>
+      <ul>
+        <li><strong>Carbone (Z = 6) :</strong> 1s² 2s² 2p².</li>
+        <li><strong>Oxygène (Z = 8) :</strong> 1s² 2s² 2p⁴.</li>
+        <li><strong>Sodium (Z = 11) :</strong> 1s² 2s² 2p⁶ 3s¹.</li>
+        <li><strong>Chlore (Z = 17) :</strong> 1s² 2s² 2p⁶ 3s² 3p⁵.</li>
+      </ul>
+
+      <h3>7. Électrons de valence et ions</h3>
+      <p>
+        Les électrons de valence sont les électrons de la couche externe.
+        Ils jouent un rôle essentiel dans les liaisons chimiques et
+        la réactivité des éléments.
+      </p>
+      <p>
+        Un atome qui perd des électrons forme un cation, chargé positivement.
+        Un atome qui gagne des électrons forme un anion, chargé négativement.
+      </p>
+
+      <hr>
+
+      <h2>CHAPITRE IV – CLASSIFICATION PÉRIODIQUE DES ÉLÉMENTS</h2>
+
+      <h3>1. Organisation du tableau périodique</h3>
+      <p>
+        Les éléments chimiques sont classés par ordre croissant de numéro
+        atomique Z. Le tableau périodique comporte des lignes appelées périodes
+        et des colonnes appelées groupes ou familles.
+      </p>
+      <p>
+        Les éléments d'une même famille possèdent généralement des propriétés
+        chimiques semblables, notamment en raison de leur configuration
+        électronique externe.
+      </p>
+
+      <h3>2. Principales familles chimiques</h3>
+      <ul>
+        <li><strong>Groupe 1 :</strong> métaux alcalins.</li>
+        <li><strong>Groupe 2 :</strong> métaux alcalino-terreux.</li>
+        <li><strong>Groupe 17 :</strong> halogènes.</li>
+        <li><strong>Groupe 18 :</strong> gaz nobles.</li>
+        <li><strong>Bloc d :</strong> métaux de transition.</li>
+      </ul>
+
+      <h3>3. Propriétés périodiques</h3>
+      <p>
+        Les propriétés des éléments évoluent de manière régulière
+        dans le tableau périodique.
+      </p>
+      <ul>
+        <li><strong>Rayon atomique :</strong> il augmente généralement du haut vers le bas d'une famille et diminue de gauche à droite dans une période.</li>
+        <li><strong>Énergie d'ionisation :</strong> énergie nécessaire pour arracher un électron à un atome isolé. Elle augmente généralement de gauche à droite.</li>
+        <li><strong>Électronégativité :</strong> capacité d'un atome engagé dans une liaison à attirer les électrons. Elle augmente généralement vers le fluor.</li>
+        <li><strong>Caractère métallique :</strong> tendance d'un élément à perdre des électrons ; il augmente généralement vers le bas et vers la gauche du tableau.</li>
+      </ul>
+
+      <h3>4. Métaux de transition</h3>
+      <p>
+        Les métaux de transition possèdent des sous-couches d incomplètement
+        remplies dans leurs atomes ou leurs ions. Ils peuvent présenter
+        plusieurs états d'oxydation et former des ions ou des complexes.
+      </p>
+
+      <h3>5. Complexes et champ des ligands</h3>
+      <p>
+        Un complexe est une entité chimique constituée d'un ion ou atome
+        central, généralement métallique, entouré de molécules ou d'ions
+        appelés ligands.
+      </p>
+      <p>
+        Les ligands influencent l'énergie des orbitales d du métal.
+        Cette séparation énergétique peut expliquer certaines propriétés
+        des complexes, notamment leur couleur et leur comportement magnétique.
+      </p>
+      <p>
+        Dans certains complexes, les électrons peuvent se répartir selon
+        deux situations : haut spin ou bas spin, en fonction de la compétition
+        entre l'énergie de séparation des orbitales et l'énergie d'appariement.
+      </p>
+
+      <hr>
+
+      <h2>À RETENIR</h2>
+      <div class="course-summary">
+        <ul>
+          <li>L'atome est constitué d'un noyau et d'électrons.</li>
+          <li>Le numéro atomique Z identifie l'élément chimique.</li>
+          <li>Les isotopes ont le même Z mais des nombres de neutrons différents.</li>
+          <li>Les niveaux d'énergie électroniques sont quantifiés.</li>
+          <li>Les quatre nombres quantiques décrivent l'état d'un électron.</li>
+          <li>La configuration électronique suit les règles de remplissage, de Pauli et de Hund.</li>
+          <li>La position d'un élément dans le tableau périodique aide à prévoir ses propriétés chimiques.</li>
+        </ul>
       </div>
-    `;
-  });
 
-  result.innerHTML = `
-    <div class="panel">
-      <h3>Résultat : ${score}/10</h3>
-      <p>Note : ${score * 2}/20</p>
-      <p>${score >= 8 ? "Excellent travail !" :
-        score >= 5 ? "Bon effort. Continue tes révisions." :
-        "Reprends le cours et entraîne-toi encore."}</p>
-    </div>
-    <h3>Corrections détaillées</h3>
-    ${corrections}
+      <div class="course-quiz">
+        <h2>Évaluation des connaissances</h2>
+        <p>Vérifie ta compréhension des quatre chapitres avec ce QCM de révision.</p>
+        <button class="action" data-action="atomistiqueQuiz">
+          Commencer le QCM
+        </button>
+      </div>
+
+    </section>
   `;
 
-  result.scrollIntoView({behavior:"smooth"});
-}
-
-
-  <div class="panel">
-    <h3>Chapitre III — Configuration électronique des atomes polyélectroniques</h3>
-    <h4>1. Répartition des électrons</h4>
-    <p>Les électrons occupent des couches et des sous-couches électroniques. Les sous-couches étudiées sont s, p, d et f.</p>
-    <ul>
-      <li>s : capacité maximale de 2 électrons.</li>
-      <li>p : capacité maximale de 6 électrons.</li>
-      <li>d : capacité maximale de 10 électrons.</li>
-      <li>f : capacité maximale de 14 électrons.</li>
-    </ul>
-    <h4>2. Électrons de valence et électrons de cœur</h4>
-    <p>Les électrons de valence se trouvent dans la couche externe et jouent un rôle important dans les propriétés chimiques. Les électrons de cœur sont les électrons internes.</p>
-    <p>La configuration électronique permet de distinguer ces deux catégories.</p>
-    <p class="small">Les règles détaillées de remplissage et les exemples de configurations seront développés dans une prochaine mise à jour pédagogique.</p>
-  </div>
-
-  <div class="panel">
-    <h3>Chapitre IV — Classification périodique des éléments</h3>
-    <h4>1. Organisation du tableau périodique</h4>
-    <p>Les éléments sont organisés selon leur numéro atomique croissant. Le tableau comporte des périodes et des groupes ou familles.</p>
-    <h4>2. Grandes familles chimiques</h4>
-    <ul>
-      <li>Alcalins.</li>
-      <li>Alcalino-terreux.</li>
-      <li>Métaux de transition et autres métaux.</li>
-      <li>Famille du bore et famille du carbone.</li>
-      <li>Famille de l'azote.</li>
-      <li>Chalcogènes.</li>
-      <li>Halogènes.</li>
-      <li>Gaz rares.</li>
-    </ul>
-    <h4>3. Rayon atomique et ionique</h4>
-    <p>Le rayon atomique représente une mesure de la taille d'un atome. Les cations sont généralement plus petits que les atomes neutres correspondants, tandis que les anions sont généralement plus grands.</p>
-    <h4>4. Propriétés liées aux électrons</h4>
-    <p>La coloration de certains ions est liée à l'absorption de lumière lors de transitions électroniques. Le magnétisme dépend notamment de la présence d'électrons non appariés.</p>
-    <h4>5. Champ de ligands</h4>
-    <p>Le cours présente également les interactions entre les orbitales d'un métal de transition et celles des ligands, notamment dans les complexes octaédriques. Il aborde les notions de champ fort, champ faible, haut spin et bas spin.</p>
-  </div>
-
-  <div class="panel">
-    <h3>À retenir</h3>
-    <ul>
-      <li>Un atome comprend un noyau et des électrons.</li>
-      <li>Les isotopes ont le même Z, mais des nombres de neutrons différents.</li>
-      <li>Les électrons occupent des niveaux et sous-niveaux d'énergie.</li>
-      <li>La configuration électronique aide à comprendre les propriétés chimiques.</li>
-      <li>La classification périodique organise les éléments selon leur numéro atomique.</li>
-    </ul>
-    <p class="small">Contenu pédagogique synthétisé à partir du support de cours d'Atomistique fourni.</p>
-  </div>
-  `;
   show("Atomistique", html, "SVT → L1 → S1");
- }
+}
 
 const atomistiqueQuestions = [
   {
-    q: "Quel est le numéro atomique Z ?",
-    a: ["Le nombre de neutrons", "Le nombre de protons", "Le nombre total de nucléons"],
+    q: "Quelle particule porte une charge électrique positive ?",
+    a: ["L'électron", "Le proton", "Le neutron"],
     c: 1,
-    e: "Z représente le nombre de protons du noyau."
+    e: "Le proton porte une charge positive."
   },
   {
-    q: "Combien de neutrons possède l'atome ²³₁₁Na ?",
-    a: ["11", "12", "23"],
-    c: 1,
-    e: "N = A − Z = 23 − 11 = 12."
+    q: "Que représente le numéro atomique Z ?",
+    a: ["Le nombre de neutrons", "Le nombre de nucléons", "Le nombre de protons"],
+    c: 2,
+    e: "Le numéro atomique Z correspond au nombre de protons."
   },
   {
-    q: "Quelle est la valeur approximative du nombre d'Avogadro ?",
-    a: ["6,022 × 10²³", "3,14 × 10²", "9,11 × 10⁻³¹"],
+    q: "Quelle relation permet de calculer le nombre de neutrons ?",
+    a: ["N = A − Z", "N = A + Z", "N = Z − A"],
+    c: 0,
+    e: "Le nombre de neutrons est égal au nombre de masse moins le numéro atomique."
+  },
+  {
+    q: "Combien d'entités contient une mole ?",
+    a: ["6,022 × 10²³", "3,14 × 10²⁰", "9,81 × 10²⁴"],
     c: 0,
     e: "Une mole contient environ 6,022 × 10²³ entités."
   },
   {
-    q: "Deux isotopes d'un même élément ont :",
-    a: ["Le même nombre de neutrons", "Le même nombre de protons", "Des numéros atomiques différents"],
+    q: "Quel scientifique a proposé le modèle nucléaire de l'atome ?",
+    a: ["Thomson", "Rutherford", "Dalton"],
     c: 1,
-    e: "Les isotopes ont le même Z, mais des nombres de neutrons différents."
+    e: "Rutherford a proposé un modèle avec un noyau central."
   },
   {
-    q: "Quelle particule est émise lors d'une désintégration alpha ?",
-    a: ["Un noyau d'hélium", "Un électron", "Un proton seul"],
-    c: 0,
-    e: "Une particule alpha contient deux protons et deux neutrons."
-  },
-  {
-    q: "Lors d'une désintégration bêta moins, le neutron devient :",
-    a: ["Un proton", "Un électron", "Un noyau d'hélium"],
-    c: 0,
-    e: "Un neutron se transforme en proton avec émission d'un électron et d'un antineutrino."
-  },
-  {
-    q: "Que représente la demi-vie radioactive ?",
-    a: ["Le temps pour que tous les noyaux disparaissent", "Le temps pour que la moitié des noyaux se désintègrent", "La masse initiale du noyau"],
+    q: "Selon Bohr, les électrons occupent :",
+    a: ["N'importe quelle énergie", "Des niveaux d'énergie déterminés", "Uniquement le noyau"],
     c: 1,
-    e: "La demi-vie est la durée nécessaire pour que la moitié des noyaux initiaux se désintègrent."
+    e: "Le modèle de Bohr introduit des niveaux d'énergie quantifiés."
   },
   {
-    q: "Quelle relation exprime l'énergie liée au défaut de masse ?",
-    a: ["E = mc²", "A = Z + N", "N = n × NA"],
+    q: "Combien d'électrons une orbitale peut-elle contenir au maximum ?",
+    a: ["2", "6", "10"],
     c: 0,
-    e: "La relation d'Einstein est E = Δm × c²."
+    e: "Une orbitale peut contenir deux électrons de spins opposés."
   },
   {
-    q: "La fission nucléaire correspond à :",
-    a: ["L'union de deux noyaux légers", "La division d'un noyau lourd", "La perte d'un électron"],
+    q: "Quelle règle décrit le remplissage séparé des orbitales de même énergie ?",
+    a: ["La règle de Hund", "La loi d'Avogadro", "La loi de Rydberg"],
+    c: 0,
+    e: "La règle de Hund prévoit d'abord l'occupation individuelle des orbitales dégénérées."
+  },
+  {
+    q: "Quelle est la configuration électronique du carbone (Z = 6) ?",
+    a: ["1s² 2s² 2p²", "1s² 2s² 2p⁶", "1s² 2p⁴"],
+    c: 0,
+    e: "Le carbone possède six électrons : 1s² 2s² 2p²."
+  },
+  {
+    q: "Comment appelle-t-on les colonnes du tableau périodique ?",
+    a: ["Périodes", "Groupes ou familles", "Orbitales"],
     c: 1,
-    e: "La fission est la division d'un noyau lourd en noyaux plus légers."
-  },
-  {
-    q: "La fusion nucléaire est notamment à l'origine de l'énergie :",
-    a: ["Des étoiles", "Des piles ordinaires", "Des réactions de dissolution"],
-    c: 0,
-    e: "La fusion de noyaux légers produit l'énergie des étoiles."
+    e: "Les colonnes sont appelées groupes ou familles."
   }
 ];
 
 function atomistiqueQuiz() {
-  let html = `
-    <div class="panel">
-      <span class="tag">ÉVALUATION — L1 SVT</span>
-      <h3>QCM — Architecture de la matière</h3>
-      <p>10 questions. Une seule bonne réponse par question.</p>
-    </div>
-    <form id="atomistiqueQuizForm">
-  `;
-
-  atomistiqueQuestions.forEach((q, i) => {
-    html += `
-      <div class="panel">
-        <h4>Question ${i + 1}</h4>
-        <p>${q.q}</p>
-        ${q.a.map((answer, j) => `
-          <label style="display:block;margin:10px 0">
-            <input type="radio" name="atomq${i}" value="${j}">
-            ${answer}
-          </label>
+  const html = `
+    <section class="course-content">
+      <h2>QCM – Atomistique L1 SVT</h2>
+      <p>Choisis une seule réponse par question, puis valide ton travail.</p>
+      <form id="atomistiqueQuizForm">
+        ${atomistiqueQuestions.map((item, i) => `
+          <div class="quiz-question">
+            <p><strong>${i + 1}. ${item.q}</strong></p>
+            ${item.a.map((answer, j) => `
+              <label class="quiz-option">
+                <input type="radio" name="atomistique-${i}" value="${j}">
+                ${answer}
+              </label>
+            `).join("")}
+          </div>
         `).join("")}
-      </div>
-    `;
-  });
-
-  html += `
-      <button type="button" class="action" data-action="gradeAtomistiqueQuiz">
-        Corriger mes réponses
-      </button>
-    </form>
-    <div id="atomistiqueQuizResult"></div>
-    <div class="panel">
-      <button class="action" data-action="subject" data-value="Atomistique">
-        Retour au cours
-      </button>
-    </div>
+        <button type="button" class="action" data-action="gradeAtomistiqueQuiz">
+          Corriger mes réponses
+        </button>
+      </form>
+      <div id="atomistiqueQuizResult"></div>
+    </section>
   `;
-
-  show("QCM — Architecture de la matière", html,
-       "SVT → L1 → S1 → Atomistique");
+  show("QCM – Atomistique", html, "SVT → L1 → S1");
 }
 
 function gradeAtomistiqueQuiz() {
   const form = document.getElementById("atomistiqueQuizForm");
   const result = document.getElementById("atomistiqueQuizResult");
+
   if (!form || !result) return;
 
   let score = 0;
-  let corrections = "";
+  let correction = "";
 
-  atomistiqueQuestions.forEach((q, i) => {
+  atomistiqueQuestions.forEach((item, i) => {
     const selected = form.querySelector(
-      `input[name="atomq${i}"]:checked`
+      'input[name="atomistique-' + i + '"]:checked'
     );
-    const correct = selected && Number(selected.value) === q.c;
+    const answer = selected ? Number(selected.value) : -1;
+    const correct = answer === item.c;
 
     if (correct) score++;
 
-    corrections += `
-      <div class="panel">
-        <h4>Question ${i + 1} — ${correct ? "Bonne réponse" : "À revoir"}</h4>
-        <p><strong>Réponse attendue :</strong> ${q.a[q.c]}</p>
-        <p>${q.e}</p>
+    correction += `
+      <div class="quiz-question">
+        <p><strong>${i + 1}. ${item.q}</strong></p>
+        <p>${correct ? "Bonne réponse" : "Réponse incorrecte"}</p>
+        <p><strong>Réponse attendue :</strong> ${item.a[item.c]}</p>
+        <p>${item.e}</p>
       </div>
     `;
   });
 
+  const percentage = Math.round(
+    (score / atomistiqueQuestions.length) * 100
+  );
+
   result.innerHTML = `
-    <div class="panel">
-      <h3>Résultat : ${score}/10</h3>
-      <p>Note : ${score * 2}/20</p>
-      <p>${score >= 8 ? "Excellent travail !" :
-        score >= 5 ? "Bon effort. Continue tes révisions." :
-        "Reprends le cours et entraîne-toi encore."}</p>
-    </div>
-    <h3>Corrections détaillées</h3>
-    ${corrections}
+    <h3>Résultat : ${score} / ${atomistiqueQuestions.length}</h3>
+    <p>Score : ${percentage} %</p>
+    ${correction}
   `;
 
-  result.scrollIntoView({behavior:"smooth"});
+  result.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
  
 function supplementary(value) {
   const item=complementaryResources[value];
