@@ -2176,63 +2176,57 @@ function gradeAtomistiqueQuiz() {
  
 function liaisonsChimiques() {
   const points = [
-    {
-      titre: "1. Généralités sur les liaisons chimiques",
-      
-<h4>1.1. Définition de la liaison chimique</h4>
+   
+{
+  titre: "1. Généralités sur les liaisons chimiques",
+  contenu: `
+    <h4>1.1. Définition de la liaison chimique</h4>
+    <p>Une liaison chimique est une interaction qui assure la cohésion entre des atomes et permet la formation d'entités chimiques stables, telles que les molécules et les solides.</p>
+    <p>Les atomes peuvent s'associer en mettant en commun des électrons ou en établissant des interactions électrostatiques, selon la nature de la liaison.</p>
 
-<p>Une liaison chimique est une interaction qui assure la cohésion entre des atomes et permet la formation d'entités chimiques stables, telles que les molécules et les solides.</p>
+    <h4>1.2. Pourquoi les atomes forment-ils des liaisons ?</h4>
+    <p>Les atomes forment des liaisons lorsque leur association conduit à un état énergétiquement plus favorable. La stabilité d'une entité chimique dépend notamment de sa structure électronique et de son énergie.</p>
+    <p>Beaucoup d'atomes tendent à adopter une configuration électronique proche de celle des gaz nobles. Cette tendance est notamment expliquée par les règles du duet et de l'octet, qui comportent toutefois des exceptions.</p>
 
-<p>Les atomes peuvent s'associer en mettant en commun des électrons ou en établissant des interactions électrostatiques, selon la nature de la liaison.</p>
+    <h4>1.3. Notion d'énergie de liaison</h4>
+    <p>La formation d'une liaison chimique s'accompagne généralement d'une libération d'énergie. À l'inverse, il faut fournir de l'énergie pour rompre une liaison.</p>
+    <p>L'énergie de liaison caractérise l'énergie nécessaire pour rompre une liaison donnée, dans des conditions définies. Elle s'exprime généralement en kJ·mol⁻¹.</p>
 
-<h4>1.2. Pourquoi les atomes forment-ils des liaisons ?</h4>
+    <h4>1.4. Les électrons de valence</h4>
+    <p>Les électrons de valence sont les électrons appartenant à la couche électronique externe d'un atome. Ils jouent un rôle essentiel dans la formation des liaisons chimiques.</p>
+    <p>Exemple : l'hydrogène possède un électron de valence. Deux atomes d'hydrogène peuvent partager leurs électrons pour former une molécule H₂.</p>
 
-<p>Les atomes forment des liaisons lorsque leur association conduit à un état énergétiquement plus favorable. La stabilité d'une entité chimique dépend notamment de sa structure électronique et de son énergie.</p>
+    <h4>1.5. Exemple : formation de la molécule de dihydrogène (H₂)</h4>
+    <div class="panel">
+      <p><strong>Avant la liaison :</strong> chaque atome d'hydrogène possède un électron.</p>
+      <div style="text-align:center;font-size:1.25rem;padding:12px">
+        H· &nbsp; + &nbsp; ·H
+      </div>
+      <p style="text-align:center">Mise en commun des deux électrons</p>
+      <div style="text-align:center;font-size:1.5rem;padding:12px">
+        <strong>H : H</strong>
+      </div>
+      <p>Les deux électrons forment un doublet liant partagé entre les deux atomes. Chaque hydrogène atteint ainsi une configuration électronique de type duet.</p>
+      <p><strong>Représentation simplifiée :</strong> H—H</p>
+    </div>
 
-<p>Beaucoup d'atomes tendent à adopter une configuration électronique proche de celle des gaz nobles. Cette tendance est notamment expliquée par les règles du duet et de l'octet, qui comportent toutefois des exceptions.</p>
+    <h4>1.6. Bilan à retenir</h4>
+    <ul>
+      <li>Une liaison chimique assure la cohésion entre des atomes.</li>
+      <li>Les électrons de valence participent à la formation des liaisons.</li>
+      <li>La formation d'une liaison peut rendre un système plus stable énergétiquement.</li>
+      <li>La formation d'une liaison libère généralement de l'énergie, tandis que sa rupture en nécessite.</li>
+      <li>Les règles du duet et de l'octet permettent d'expliquer de nombreuses situations chimiques, mais pas toutes.</li>
+    </ul>
 
-<h4>1.3. Notion d'énergie de liaison</h4>
+    <div class="panel">
+      <strong>Question de compréhension</strong>
+      <p>Pourquoi deux atomes d'hydrogène peuvent-ils former une molécule H₂ ?</p>
+      <p><em>Réponse attendue : parce qu'ils mettent en commun leurs deux électrons pour former un doublet liant et atteindre chacun une configuration de type duet.</em></p>
+    </div>
+  `
+},
 
-<p>La formation d'une liaison chimique s'accompagne généralement d'une libération d'énergie. À l'inverse, il faut fournir de l'énergie pour rompre une liaison.</p>
-
-<p>L'énergie de liaison caractérise l'énergie nécessaire pour rompre une liaison donnée, dans des conditions définies. Elle s'exprime généralement en kJ·mol⁻¹.</p>
-
-<h4>1.4. Les électrons de valence</h4>
-
-<p>Les électrons de valence sont les électrons appartenant à la couche électronique externe d'un atome. Ils jouent un rôle essentiel dans la formation des liaisons chimiques.</p>
-
-<p>Exemple : l'hydrogène possède un électron de valence. Deux atomes d'hydrogène peuvent partager leurs électrons pour former une molécule H₂.</p>
-
-<h4>1.5. Exemple : formation de la molécule de dihydrogène (H₂)</h4>
-
-<div class="panel">
-  <p><strong>Avant la liaison :</strong> chaque atome d'hydrogène possède un électron.</p>
-  <div style="text-align:center;font-size:1.25rem;padding:12px">
-    H· &nbsp; + &nbsp; ·H
-  </div>
-  <p style="text-align:center">Mise en commun des deux électrons</p>
-  <div style="text-align:center;font-size:1.5rem;padding:12px">
-    <strong>H : H</strong>
-  </div>
-  <p>Les deux électrons forment un doublet liant partagé entre les deux atomes. Chaque hydrogène atteint ainsi une configuration électronique de type duet.</p>
-  <p><strong>Représentation simplifiée :</strong> H—H</p>
-</div>
-
-<h4>1.6. Bilan à retenir</h4>
-
-<ul>
-  <li>Une liaison chimique assure la cohésion entre des atomes.</li>
-  <li>Les électrons de valence participent à la formation des liaisons.</li>
-  <li>La formation d'une liaison peut rendre un système plus stable énergétiquement.</li>
-  <li>La formation d'une liaison libère généralement de l'énergie, tandis que sa rupture en nécessite.</li>
-  <li>Les règles du duet et de l'octet permettent d'expliquer de nombreuses situations chimiques, mais pas toutes.</li>
-</ul>
-
-<div class="panel">
-  <strong>Question de compréhension</strong>
-  <p>Pourquoi deux atomes d'hydrogène peuvent-ils former une molécule H₂ ?</p>
-  <p><em>Réponse attendue : parce qu'ils mettent en commun leurs deux électrons pour former un doublet liant et atteindre chacun une configuration de type duet.</em></p>
-</div>
 
     {
       titre: "2. Structure électronique et règle du duet et de l’octet",
