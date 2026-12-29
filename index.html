@@ -2174,6 +2174,173 @@ function gradeAtomistiqueQuiz() {
 }
 
  
+function liaisonsChimiques() {
+  const points = [
+    {
+      titre: "1. Généralités sur les liaisons chimiques",
+      contenu: `
+        <h4>1.1. Définition</h4>
+        <p>Une liaison chimique est une interaction qui permet à des atomes de s'associer pour former une entité chimique plus stable, comme une molécule ou un solide.</p>
+        <h4>1.2. Pourquoi les atomes se lient-ils ?</h4>
+        <p>Les atomes peuvent établir des liaisons afin d'atteindre une configuration électronique plus stable. La formation d'une liaison s'accompagne généralement d'une diminution de l'énergie du système.</p>
+        <h4>1.3. Électrons de valence</h4>
+        <p>Les électrons de valence sont les électrons de la couche externe d'un atome. Ils jouent un rôle essentiel dans la formation des liaisons chimiques.</p>
+        <h4>À retenir</h4>
+        <p>Les liaisons chimiques expliquent la formation des molécules et de nombreux matériaux qui nous entourent.</p>
+      `
+    },
+    {
+      titre: "2. Structure électronique et règle du duet et de l’octet",
+      contenu: `
+        <h4>2.1. Structure électronique</h4>
+        <p>Les électrons occupent des couches et des orbitales autour du noyau. Leur répartition détermine en grande partie le comportement chimique de l'atome.</p>
+        <h4>2.2. Règle du duet</h4>
+        <p>Certains atomes, notamment l'hydrogène, tendent à atteindre une configuration stable comportant deux électrons sur leur couche externe.</p>
+        <h4>2.3. Règle de l’octet</h4>
+        <p>De nombreux atomes tendent à obtenir huit électrons sur leur couche de valence, comme les gaz nobles. Cette règle est utile, mais connaît des exceptions.</p>
+        <h4>2.4. Représentation de Lewis</h4>
+        <p>La représentation de Lewis utilise des points pour montrer les électrons de valence. Elle permet de visualiser les doublets liants et les doublets non liants.</p>
+      `
+    },
+    {
+      titre: "3. Les différents types de liaisons chimiques",
+      contenu: `
+        <h4>3.1. Liaison covalente</h4>
+        <p>Elle résulte de la mise en commun d'une ou de plusieurs paires d'électrons entre deux atomes. Exemple : H₂ ou H₂O.</p>
+        <h4>3.2. Liaison covalente dative</h4>
+        <p>Dans cette liaison, les deux électrons du doublet partagé proviennent initialement du même atome donneur.</p>
+        <h4>3.3. Liaison ionique</h4>
+        <p>Elle repose sur l'attraction électrostatique entre des ions de charges opposées, formés notamment après un transfert d'électrons. Exemple : NaCl.</p>
+        <h4>3.4. Liaison métallique</h4>
+        <p>Elle correspond à la cohésion d'un réseau de cations métalliques par des électrons délocalisés. Elle contribue aux propriétés électriques et mécaniques des métaux.</p>
+      `
+    },
+    {
+      titre: "4. Polarité des liaisons chimiques",
+      contenu: `
+        <h4>4.1. Électronégativité</h4>
+        <p>L'électronégativité mesure la capacité d'un atome engagé dans une liaison à attirer vers lui les électrons partagés.</p>
+        <h4>4.2. Liaison apolaire et liaison polaire</h4>
+        <p>Lorsque les deux atomes attirent les électrons de manière comparable, la liaison est peu ou pas polarisée. Lorsque leurs électronégativités diffèrent, le partage devient inégal et la liaison est polaire.</p>
+        <h4>4.3. Différence d'électronégativité</h4>
+        <p>On calcule : Δχ = |χA − χB|. Les seuils numériques sont des repères approximatifs et dépendent de la convention utilisée.</p>
+        <h4>4.4. Moment dipolaire</h4>
+        <p>Le moment dipolaire caractérise la séparation des charges dans une liaison polaire. Pour un modèle simple : μ = q × d, où q est la valeur de la charge et d la distance qui sépare les charges.</p>
+      `
+    },
+    {
+      titre: "5. Ordre et nature des liaisons covalentes",
+      contenu: `
+        <h4>5.1. Liaison simple</h4>
+        <p>Une liaison simple correspond à un partage d'une paire d'électrons. Elle comporte généralement une liaison σ (sigma).</p>
+        <h4>5.2. Liaison double</h4>
+        <p>Une liaison double comporte deux paires d'électrons partagées : une liaison σ et une liaison π (pi).</p>
+        <h4>5.3. Liaison triple</h4>
+        <p>Une liaison triple comporte trois paires d'électrons partagées : une liaison σ et deux liaisons π.</p>
+        <p><strong>À retenir :</strong> une liaison σ résulte d'un recouvrement axial des orbitales ; une liaison π résulte d'un recouvrement latéral.</p>
+      `
+    },
+    {
+      titre: "6. Théorie des orbitales moléculaires",
+      contenu: `
+        <h4>6.1. Principe</h4>
+        <p>La théorie des orbitales moléculaires décrit les électrons comme occupant des orbitales qui appartiennent à l'ensemble de la molécule.</p>
+        <h4>6.2. Orbitales liantes et antiliantes</h4>
+        <p>La combinaison d'orbitales atomiques peut produire des orbitales moléculaires liantes, généralement plus stables, et antiliantes, généralement moins stables.</p>
+        <h4>6.3. Ordre de liaison</h4>
+        <p>Dans le modèle présenté au cours, l'ordre de liaison se calcule par : I = (Nₗ − Nₐ) / 2, où Nₗ représente le nombre d'électrons dans les orbitales liantes et Nₐ celui des orbitales antiliantes.</p>
+        <h4>6.4. Propriétés magnétiques</h4>
+        <p>Une espèce possédant des électrons non appariés est paramagnétique. Une espèce dont tous les électrons sont appariés est diamagnétique. La molécule O₂ est paramagnétique.</p>
+      `
+    },
+    {
+      titre: "7. Orbitales atomiques et hybridation",
+      contenu: `
+        <h4>7.1. Orbitales atomiques</h4>
+        <p>Les orbitales s ont une forme globalement sphérique. Les orbitales p présentent deux régions principales. Les orbitales d possèdent des formes plus complexes.</p>
+        <h4>7.2. Hybridation sp³</h4>
+        <p>Elle correspond à la formation de quatre orbitales hybrides équivalentes. Exemple : le carbone dans CH₄. La géométrie est tétraédrique, avec un angle idéal de 109,5°.</p>
+        <h4>7.3. Hybridation sp²</h4>
+        <p>Elle produit trois orbitales hybrides et laisse une orbitale p non hybridée. Exemple : chaque carbone dans C₂H₄. La géométrie autour du carbone est trigonale plane.</p>
+        <h4>7.4. Hybridation sp</h4>
+        <p>Elle produit deux orbitales hybrides et laisse deux orbitales p non hybridées. Exemple : chaque carbone dans C₂H₂. La géométrie est linéaire.</p>
+      `
+    },
+    {
+      titre: "8. Géométrie moléculaire et théorie VSEPR",
+      contenu: `
+        <h4>8.1. Principe de la théorie VSEPR</h4>
+        <p>La théorie VSEPR prévoit la géométrie d'une molécule en considérant que les doublets électroniques autour de l'atome central se repoussent et s'organisent pour limiter ces répulsions.</p>
+        <h4>8.2. Notation AXₙEₘ</h4>
+        <p>A désigne l'atome central, X les atomes liés à celui-ci, et E ses doublets non liants.</p>
+        <h4>8.3. Quelques géométries essentielles</h4>
+        <ul>
+          <li>AX₂ : linéaire, exemple CO₂.</li>
+          <li>AX₃ : trigonale plane, exemple BF₃.</li>
+          <li>AX₄ : tétraédrique, exemple CH₄.</li>
+          <li>AX₃E : pyramidale trigonale, exemple NH₃.</li>
+          <li>AX₂E₂ : coudée, exemple H₂O.</li>
+          <li>AX₅ : bipyramide trigonale, exemple PCl₅.</li>
+          <li>AX₆ : octaédrique, exemple SF₆.</li>
+        </ul>
+        <h4>8.4. Influence des doublets non liants</h4>
+        <p>Les doublets non liants exercent généralement une répulsion plus forte que les doublets liants. Ils peuvent donc modifier les angles de liaison et la géométrie moléculaire.</p>
+      `
+    },
+    {
+      titre: "9. Interactions intermoléculaires",
+      contenu: `
+        <h4>9.1. Définition</h4>
+        <p>Les interactions intermoléculaires sont des forces d'attraction ou d'interaction entre des molécules distinctes. Elles sont différentes des liaisons qui unissent les atomes à l'intérieur d'une molécule.</p>
+        <h4>9.2. Forces de Van der Waals</h4>
+        <p>Elles regroupent notamment les interactions dipôle-dipôle de Keesom, dipôle-dipôle induit de Debye et dispersion de London.</p>
+        <h4>9.3. Liaison hydrogène</h4>
+        <p>La liaison hydrogène est une interaction attractive impliquant un hydrogène lié à un atome très électronégatif et un autre atome porteur d'un doublet électronique disponible. Elle joue notamment un rôle important dans les propriétés de l'eau.</p>
+      `
+    },
+    {
+      titre: "10. Synthèse générale et vérification des connaissances",
+      contenu: `
+        <h4>Les idées essentielles</h4>
+        <ul>
+          <li>Les électrons de valence interviennent dans les liaisons chimiques.</li>
+          <li>Les liaisons covalentes, ioniques et métalliques correspondent à des mécanismes de cohésion différents.</li>
+          <li>L'électronégativité permet d'étudier la polarité d'une liaison.</li>
+          <li>Les liaisons σ et π décrivent différents modes de recouvrement orbitalaire.</li>
+          <li>L'hybridation et la théorie VSEPR aident à comprendre la géométrie moléculaire.</li>
+          <li>Les interactions intermoléculaires influencent les propriétés physiques des substances.</li>
+        </ul>
+        <p><strong>Objectif final :</strong> savoir identifier les liaisons, expliquer leur formation, déterminer leur polarité et prévoir la géométrie de molécules simples.</p>
+        <p>Une série d'exercices et de QCM permettra de vérifier la maîtrise de ces notions.</p>
+      `
+    }
+  ];
+
+  let html = `
+    <div class="panel">
+      <span class="tag">SVT — L1 — Semestre 1</span>
+      <h3>Les liaisons chimiques</h3>
+      <p>Ce cours présente les principales notions nécessaires pour comprendre comment les atomes s'associent, comment les molécules se structurent et quelles interactions expliquent leurs propriétés.</p>
+      <p><strong>Organisation :</strong> 10 grands points à étudier progressivement. Ouvre chaque partie pour consulter son contenu.</p>
+    </div>
+    <div class="grid">
+  `;
+
+  points.forEach((point, index) => {
+    html += `
+      <details class="panel">
+        <summary><strong>${point.titre}</strong></summary>
+        <div class="lesson-content">
+          ${point.contenu}
+        </div>
+      </details>
+    `;
+  });
+
+  html += `</div>`;
+  show("Liaisons chimiques", html, "SVT → L1 → S1");
+}
+
 function supplementary(value) {
   const item=complementaryResources[value];
   let html=`<div class="panel"><span class="tag">${escapeHTML(item.label)}</span><h3>${escapeHTML(value)}</h3><p>${escapeHTML(item.description)}</p></div><div class="grid">`;
