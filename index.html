@@ -1617,6 +1617,11 @@ function subject(value) {
 if(isSVT && value==="Atomistique") {
   atomistique();
   return;
+}
+if(isSVT && value==="Liaisons chimiques") {
+  liaisonsChimiques();
+  return;
+ 
 } 
   const html=`<div class="panel"><h3>${escapeHTML(value)}</h3><p>Bienvenue dans l'espace consacré à cette matière.</p><p class="small">Les ressources pédagogiques seront ajoutées progressivement.</p></div>
   <div class="grid">
