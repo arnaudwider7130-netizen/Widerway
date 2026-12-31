@@ -570,6 +570,106 @@ input, textarea {
     font-size: 16px;
   }
 }
+ /* =====================================
+   NORME DE LECTURE DES COURS WIDERWAY
+   ===================================== */
+
+/* Corps des cours */
+.lesson,
+.lesson-content {
+  font-size: 19px;
+  line-height: 1.85;
+}
+
+/* Paragraphes et listes */
+.lesson p,
+.lesson li,
+.lesson-content p,
+.lesson-content li {
+  font-size: 19px;
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+
+/* Titres principaux */
+.lesson h3,
+.lesson-content h3 {
+  font-size: 24px;
+  line-height: 1.5;
+  margin-top: 26px;
+  margin-bottom: 16px;
+}
+
+/* Sous-titres */
+.lesson h4,
+.lesson-content h4 {
+  font-size: 21px;
+  line-height: 1.5;
+  margin-top: 28px;
+  margin-bottom: 12px;
+}
+
+/* Formules scientifiques */
+.lesson .formula,
+.lesson-content .formula {
+  font-size: 21px;
+  line-height: 1.7;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* Sections de cours dépliables */
+details.panel summary {
+  font-size: 21px;
+  line-height: 1.6;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+details.panel .lesson-content {
+  padding-top: 16px;
+}
+
+/* Schémas et illustrations */
+.lesson svg,
+.lesson-content svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tablettes et téléphones */
+@media (max-width: 900px) {
+  .grid:has(> details.panel) {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson,
+  .lesson-content {
+    font-size: 19px;
+  }
+}
+
+/* Petits écrans */
+@media (max-width: 600px) {
+  .lesson p,
+  .lesson li,
+  .lesson-content p,
+  .lesson-content li {
+    font-size: 18px;
+    line-height: 1.85;
+  }
+
+  .lesson h3,
+  .lesson-content h3 {
+    font-size: 22px;
+  }
+
+  .lesson h4,
+  .lesson-content h4,
+  details.panel summary {
+    font-size: 20px;
+  }
+}
   </style>
 </head>
 <body>
@@ -2506,7 +2606,8 @@ function liaisonsChimiques() {
       <p>Ce cours présente les principales notions nécessaires pour comprendre comment les atomes s'associent, comment les molécules se structurent et quelles interactions expliquent leurs propriétés.</p>
       <p><strong>Organisation :</strong> 10 grands points à étudier progressivement. Ouvre chaque partie pour consulter son contenu.</p>
     </div>
-    <div class="grid">
+    <div class="grid
+    liaison-course-grid">
   `;
 
   points.forEach((point, index) => {
